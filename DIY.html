@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tamagotchi DIY</title>
+    <title>DIY Virtual Pets | Tamagotchi, TamaPoke &amp; Pocket Tank</title>
       <style>
     body {
 background: repeating-linear-gradient(
@@ -30,6 +30,7 @@ font-family: Segoe UI, Helvetica, Arial, sans-serif;
       box-shadow: 0 10px 8px rgba(0, 0, 0, 0.2);
       line-height: 1.5;
       overflow-wrap: anywhere;
+      scroll-margin-top: 1rem;
     }
 
     .content-box + .content-box {
@@ -59,6 +60,49 @@ font-family: Segoe UI, Helvetica, Arial, sans-serif;
       min-width: 0 !important;
       max-width: min(100%, 540px) !important;
     }
+
+    .guide-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .guide-links a {
+      color: #674668;
+      font-weight: bold;
+      padding-block: 0.35rem;
+      text-underline-offset: 0.2em;
+    }
+
+    .content-box h3 {
+      margin: 1.4rem 0 0.5rem;
+      color: #674668;
+    }
+
+    .content-box h3 + * {
+      margin-top: 0;
+    }
+
+    .content-box ul {
+      padding-left: 1.4rem;
+    }
+
+    .content-box ul ul {
+      margin-top: 0.3rem;
+    }
+
+    .content-box > ul > li + li,
+    .content-box > ol.steps > li + li {
+      margin-top: 0.55rem;
+    }
+
+    .tip {
+      padding: 0.65rem 0.9rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-left: 4px solid #99709a;
+    }
   </style>
   </head>
   <body>
@@ -67,10 +111,16 @@ font-family: Segoe UI, Helvetica, Arial, sans-serif;
   padding: 4px;
   text-align: center;
 ">
-  <h1 style="text-align: center;">Build Your Own Tamagotchi & Pokémon Virtual Pets</h1>
+  <h1 style="text-align: center;">Build Your Own Virtual Pets</h1>
   </div>
     <article>
-      <section class="content-box">
+      <nav class="guide-links" aria-label="Jump to a DIY guide">
+        <a href="#tamagotchi">Tamagotchi</a>
+        <a href="#tamapoke">TamaPoke</a>
+        <a href="#pocket-tank">Pocket Tank</a>
+      </nav>
+
+      <section class="content-box" id="tamagotchi">
         <h2><span><strong>How to Build Your Own All-in-One Tamagotchi Emulator</strong></span></h2>
         <p>Now you can play multiple generations of Tamagotchi on a single device! No coding required.</p>
 <p class="p1"><span class="s1"><strong>What you'll need:</strong></span></p>
@@ -90,22 +140,69 @@ font-family: Segoe UI, Helvetica, Arial, sans-serif;
 <script async src="//www.instagram.com/embed.js"></script>
       </section>
 
-      <section class="content-box">
-        <h2><span><strong>How to Build Your Own Pokémon Virtual Pet (TamaPoke)</strong></span></h2>
-        <p>Imagine carrying your very own pocket-sized Pokémon companion, feeding it, playing with it and watching it grow! Follow this step-by-step guide to build your own Pokémon virtual pet</p>
-<p class="p1"><span class="s1"><strong>What you'll need:</strong></span></p>
-<ol class="ol1">
-<li class="li1">
-<b></b><span class="s2">Device: Waveshare ESP32-S3-Touch-AMOLED-1.75 (can be purchased on AliExpress)</span>
-</li>
-<li class="li1"><span class="s2">Battery and speaker compatible with the device</span></li>
-<li class="li1"><span class="s2">MicroSD card: 8–16GB recommended, formatted to FAT32</span></li>
-<li class="li1"><span class="s2">USB-C data cable</span></li>
-<li class="li1"><span class="s2">3D printed casing</span></li>
-<li class="li1"><span class="s2"><a href="https://socquique.github.io/TamaPoke/web/" class="btn btn-default" rel="noopener noreferrer" target="_blank">TamaPoke firmware</a> (<a href="https://github.com/socquique/TamaPoke" class="btn btn-default" rel="noopener noreferrer" target="_blank">source code</a>)</span></li>
-</ol>
+      <section class="content-box" id="tamapoke">
+        <h2>How to Build Your Own Pokémon Virtual Pet (TamaPoke)</h2>
+        <p>Which Pokémon would you pick as your first pet? With TamaPoke, you can feed it, play with it and watch it evolve, all on a little round touchscreen!</p>
 
-<p class="p1"><strong>Video tutorial coming soon</strong></p>
+        <h3>What you’ll need</h3>
+        <ul>
+          <li><strong>Waveshare ESP32-S3-Touch-AMOLED-1.75</strong> (round screen). Choose the Standard or <strong>-G</strong> version for this build. The <strong>1.75C</strong> is a different board with no microSD slot.</li>
+          <li><strong>A microSD card formatted to FAT32</strong> for the Pokémon graphics (sprites). An 8 or 16 GB card is plenty. Back up any files before formatting, as formatting clears the card.</li>
+          <li><strong>A USB-C data cable</strong> and a computer with Chrome or Edge. A charging-only cable won’t work.</li>
+        </ul>
+        <p><strong>Optional extras</strong> include a compatible speaker for sound, a matching battery for portable play and a <a href="https://makerworld.com/en/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi" target="_blank" rel="noopener noreferrer">3D-printed Poké Ball case</a>. Check that the battery fits your case and that its connector and polarity match the board. The <strong>-B</strong> version comes in its own case, which won’t fit inside this Poké Ball.</p>
+
+        <h3>Which version should I install?</h3>
+        <p>Pick just one. The forks are community versions of TamaPoke. You don’t need to install the original first. Click a version name for the installer or the creator’s name for the source code.</p>
+        <ul>
+          <li><strong><a href="https://socquique.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">Original TamaPoke</a></strong> by <a href="https://github.com/socquique/TamaPoke" target="_blank" rel="noopener noreferrer">socquique</a>. Start here for a classic virtual pet with the original 151 Pokémon.</li>
+          <li><strong><a href="https://botero50.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke Fun Pack</a></strong> by <a href="https://github.com/botero50/TamaPoke" target="_blank" rel="noopener noreferrer">botero50</a>. Try this if you love mini-games, dressing up your Pokémon and decorating its room.</li>
+          <li><strong><a href="https://shadowenemyx.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke Gen 1–3</a></strong> by <a href="https://github.com/ShadowEnemyx/TamaPoke" target="_blank" rel="noopener noreferrer">ShadowEnemyx</a>. Raise any of the 386 Pokémon from Kanto, Johto and Hoenn.</li>
+          <li><strong><a href="https://eperdeme.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke (nine regions)</a></strong> by <a href="https://github.com/eperdeme/TamaPoke" target="_blank" rel="noopener noreferrer">eperdeme</a>. Choose which regions to download, catch wild Pokémon and challenge gym leaders.</li>
+        </ul>
+        <p>Already have a pet? Back up your save if your installer offers it. Saves may not transfer between forks, and your microSD card alone won’t back up your pet.</p>
+
+        <h3>How to install TamaPoke</h3>
+        <ol class="steps">
+          <li>With the board switched off, insert your microSD card. Connect the board to your computer with the USB-C cable.</li>
+          <li>Open the installer you picked above in Chrome or Edge. Select the round 1.75 model if asked. Click the install button, choose the board’s USB port and wait for the installation to finish.</li>
+          <li><strong>Load the sprites too!</strong> Close the installation pop-up and stay on the same page. For the original version, click <strong>Connect board</strong> and then <strong>Load sprites</strong>. For a fork, follow its instructions to copy the graphics or region packs to the card.</li>
+          <li>Leave the cable and card in place until the transfer finishes. Restart the board and follow the prompts to meet your first Pokémon!</li>
+        </ol>
+        <p><strong>No USB port showing up?</strong> With the board plugged in, hold <strong>BOOT</strong>, tap <strong>RESET</strong>, then release <strong>BOOT</strong>. Try the install button again.</p>
+        <p><strong>Video tutorial coming soon</strong></p>
+      </section>
+
+      <section class="content-box" id="pocket-tank">
+        <h2>How to Build Your Own Virtual Aquarium (Pocket Tank)</h2>
+        <p>Fancy a little fish tank on your desk? In <a href="https://pocketank.com/" target="_blank" rel="noopener noreferrer">Pocket Tank</a>, you start with two baby fish. You can name them, decorate their tank and even raise a family of fish!</p>
+
+        <h3>What you’ll need</h3>
+        <ul>
+          <li>One of these <a href="https://pocketank.com/hardware/" target="_blank" rel="noopener noreferrer">Waveshare ESP32-S3-Touch-AMOLED boards</a>. Pick the shape you like!
+            <ul>
+              <li><strong>1.8</strong> (V1 or V2) for a wide aquarium</li>
+              <li><strong>1.75C</strong> for a round fishbowl pendant</li>
+              <li><strong>2.06</strong> for a tank you can wear as a watch</li>
+              <li><strong>2.16</strong> for a larger square tank</li>
+            </ul>
+          </li>
+          <li>A USB-C data cable and a computer with Chrome or Edge.</li>
+          <li><strong>Optional</strong> battery for portable play. You can order the board with a matching battery.</li>
+        </ul>
+        <p>No microSD card needed! Pocket Tank stores your aquarium on the board itself.</p>
+        <p class="tip"><strong>Check the model before you buy!</strong> The round <strong>1.75</strong> used for TamaPoke above isn’t supported by Pocket Tank. For the fishbowl, look for the <strong>C</strong> at the end.</p>
+
+        <h3>How to install Pocket Tank</h3>
+        <p>Already using your 2.16 for TamaNest or TamaCube? Installing Pocket Tank replaces the firmware on the board. Back up anything you want to keep first, or use a separate board to keep both pets running.</p>
+        <ol class="steps">
+          <li>Open the <a href="https://pocketank.com/install/" target="_blank" rel="noopener noreferrer">Pocket Tank installer</a> in Chrome or Edge and select your exact board model.</li>
+          <li>Plug the board into your computer. Click <strong>Install Pocket Tank</strong> and choose <strong>USB JTAG/serial debug unit</strong> when prompted. On Linux, it may appear as <strong>ttyACM0</strong>.</li>
+          <li>Keep it plugged in until the installer finishes. Click <strong>Next</strong>, then set up Wi-Fi or skip it. The screen may stay dark during this step. For the 1.75C, set up Wi-Fi so it can check the time after a long sleep.</li>
+          <li>On the touchscreen, choose where the bubbles go, pick your fish’s colours and give each fish a name. Tap the water to feed them, then hold a finger on the glass and see who swims over!</li>
+        </ol>
+        <p><strong>Can’t find your board?</strong> Press <strong>PWR</strong> to wake it. If it still doesn’t appear, unplug it, hold <strong>BOOT</strong> while reconnecting it, then try again.</p>
+        <p><a href="https://pocketank.com/manual/" target="_blank" rel="noopener noreferrer">Pocket Tank illustrated manual</a> &nbsp;·&nbsp; <a href="https://pocketank.com/help/" target="_blank" rel="noopener noreferrer">Troubleshooting</a></p>
       </section>
     </article>
       <span style="
