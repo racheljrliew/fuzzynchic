@@ -1,0 +1,30 @@
+/* Keep the original striped guide pages readable on small screens. */
+html { scroll-padding-top: 1rem; }
+body { overflow-wrap: anywhere; }
+body > .header, body > div:first-child, .content-box { box-sizing: border-box; }
+.guide-trail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .35rem .65rem;
+  margin: .85rem .5rem 0;
+  font: 600 .94rem/1.5 "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #55405a;
+}
+.guide-trail a { color: #703668; text-underline-offset: .2em; }
+.guide-trail a:hover { color: #933358; }
+.guide-trail a:focus-visible { outline: 3px solid #804789; outline-offset: 3px; }
+article img:not(#panorama) { max-width: 100%; height: auto; }
+article iframe { max-width: 100%; }
+article iframe[src*="youtube.com"] { aspect-ratio: 16 / 9; height: auto; }
+article table { max-width: 100%; }
+article details > summary { cursor: pointer; }
+@media (max-width: 600px) {
+  body > article[style], .content-box article[style] { padding-inline: .6rem !important; }
+  article :is(ol,ul) { padding-inline-start: 1.35rem; }
+  article table { display: block; overflow-x: auto; overflow-wrap: normal; }
+  article img:not(#panorama) { max-width: 100% !important; }
+  article td img { width: auto; max-width: min(40vw, 180px) !important; }
+  body > div > h1 { font-size: clamp(1.45rem, 7vw, 2rem); }
+}

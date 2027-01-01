@@ -1,7 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Announcement</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fuzzy N Chic Shop Closure &amp; Where to Find Our Pouches</title>
+    <meta name="description" content="Read Rachel’s farewell to the Fuzzy N Chic shop, see the history of its Tamagotchi pouches and find out where to buy them now.">
+    <link rel="canonical" href="https://www.fuzzy-n-chic.com/announcement.html">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuzzy N Chic", "item": "https://www.fuzzy-n-chic.com/"}, {"@type": "ListItem", "position": 2, "name": "Shop announcement", "item": "https://www.fuzzy-n-chic.com/announcement.html"}]}</script>
 
     <style>
       body {
@@ -45,7 +50,7 @@
 
       /* === PANORAMA VIEWER === */
       .viewer {
-        width: 350px;
+        width: min(350px, 100%);
         height: 350px;
         margin: 0 auto;
         overflow: hidden;
@@ -101,12 +106,14 @@
         font-weight: bold;
       }
     </style>
+    <link rel="stylesheet" href="/guide.css">
   </head>
 
   <body>
     <div class="header">
       <h1>Announcement</h1>
     </div>
+    <nav class="guide-trail" aria-label="Breadcrumb"><a href="/">Fuzzy N Chic</a><span aria-hidden="true">›</span><span aria-current="page">Shop announcement</span></nav>
 
     <div class="content-box">
       <article>
@@ -116,8 +123,8 @@
 
         <figure>
           <div class="viewer">
-           <button class="nav left" onclick="move(380)">◀</button>
-          <button class="nav right" onclick="move(-380)">▶</button>
+           <button class="nav left" aria-label="Previous part of pouch history" onclick="move(380)">◀</button>
+          <button class="nav right" aria-label="Next part of pouch history" onclick="move(-380)">▶</button>
 
             <img
               id="panorama"
@@ -146,13 +153,13 @@
         </p>
 
         <p><img src="images/Product.jpg" alt="Corrupted Tamagotchi Series" style="max-width:400px; height:auto;"></p>
-          The keychains are going for $0.99 each (except transparent egg which is $1.50), and the sticky notepads for $1.50 each (USD). You can order them from <a href="https://ko-fi.com/s/dc8e2b3f62"target="_blank">my Ko-Fi</a>.
+          The keychains are going for $0.99 each (except transparent egg which is $1.50), and the sticky notepads for $1.50 each (USD). You can order them from <a href="https://ko-fi.com/s/dc8e2b3f62" target="_blank">my Ko-Fi</a>.
         </p>
       </article>
 
       <br />
 
-      <a class="back-button" href="index.html">
+      <a class="back-button" href="/">
         Back to homepage
       </a>
     </div>
@@ -163,10 +170,10 @@
       function move(amount) {
         const img = document.getElementById("panorama");
 
-        const viewerWidth = 350;
+        const viewerWidth = img.parentElement.clientWidth;
         const imgWidth = img.offsetWidth;
 
-        x += amount;
+        x += Math.sign(amount) * (viewerWidth - 12);
 
         const maxScroll = 0;
         const minScroll = viewerWidth - imgWidth;

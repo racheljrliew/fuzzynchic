@@ -1,0 +1,64 @@
+:root{--ink:#49344e;--berry:#773e70;--paper:#fffefa;--line:#e7d6df;--round:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:repeating-linear-gradient(90deg,#fffbe9 0 6px,#fff1e8 6px 13px);font:600 1rem/1.5 Nunito,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:var(--berry);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:#a3355f}
+:focus-visible{outline:3px solid #8651ad;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font:600 1.3rem/1.18 var(--round)}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.banner,main,footer{width:min(100% - 40px,1000px);margin:auto}
+header{position:relative;background:radial-gradient(#fff8 1.6px,transparent 1.9px) 0 0 / 20px 20px,#efe1f6}
+header:after{content:"";position:absolute;top:100%;left:0;width:100%;height:15px;background:radial-gradient(ellipse 16px 14px at 50% 0,#efe1f6 97%,transparent) center top / 32px 15px repeat-x}
+.banner{display:flex;align-items:center;justify-content:space-between;padding:24px 0 25px;position:relative}
+.banner>svg{width:22%;max-width:200px;flex:none;margin-right:4%}
+.brand{display:inline-block;text-decoration:none;font-size:1rem;font-weight:900}
+.brand:hover{text-decoration:underline}
+h1{font:700 clamp(2rem,5.6vw,3.8rem)/1.1 var(--round);letter-spacing:-.03em;color:#624372;paint-order:stroke fill;-webkit-text-stroke:7px #fffdfc;filter:drop-shadow(0 3px #d9b2d4);margin:14px 0}
+h1 span{color:#c94d79}
+.banner p{max-width:575px;font-size:1.06rem}
+section{margin:40px 0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(1.45rem,3.2vw,1.9rem)}
+h2:before{content:"";width:21px;height:18px;background:#e56f97;flex:none;clip-path:polygon(0 17%,15% 17%,15% 0,42% 0,42% 17%,58% 17%,58% 0,85% 0,85% 17%,100% 17%,100% 54%,85% 54%,85% 69%,70% 69%,70% 85%,58% 85%,58% 100%,42% 100%,42% 85%,30% 85%,30% 69%,15% 69%,15% 54%,0 54%)}
+#filter{display:flex;gap:9px;align-items:center;padding:0 15px;border:1.5px solid #ba9eb7;border-radius:2rem;background:white;color:#735573;width:min(100%,315px)}
+#filter:focus-within{outline:3px solid #8651ad}
+input{min-width:0;flex:1;outline:none!important;border:none;font:inherit;color:var(--ink);height:43px;background:none}
+input::placeholder{color:#745e77}
+#result:not(:empty){padding-top:14px}
+.models,.topics{display:grid;padding:0;list-style:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}
+.models a,.topics,.panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 0 #63366114;border-radius:20px}
+.models a{display:block;position:relative;height:100%;padding:18px 18px 16px;text-decoration:none;color:inherit}
+.models a:after{content:"›";font:700 1.45rem/1 Arial,sans-serif;color:#774071;position:absolute;right:15px;top:16px;border-radius:100%;width:28px;text-align:center;padding-bottom:5px;background:#f5e5fc}
+.models li:nth-child(3n+2) a:after{background:#d5f4eb}
+.models li:nth-child(3n) a:after{background:#ffe6c6}
+.models h3{color:#773e70;padding-right:30px;margin-bottom:9px;font-size:1.32rem}
+.models a:hover,.models a:focus-visible{border-color:#b981ae;background:#fff6fa}
+.models a:hover h3{text-decoration:underline}
+.models p{font-size:.97rem}
+.topics,.panel{padding:22px}
+.panel p{margin-top:14px}
+.downloads,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.downloads a{padding:8px 14px;border-radius:24px;background:#f5e5fc;font-weight:800}
+footer{justify-content:center;font-weight:800;margin-bottom:36px}
+.lost{max-width:670px}
+.lost .panel{padding:clamp(1rem,5vw,2rem)}
+.lost ul{padding:1rem 0 0 1.2rem;line-height:2}
+@media(max-width:840px){.models,.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.banner>svg{margin:0}.banner p{max-width:96%}}
+@media(max-width:620px){
+  .banner,main,footer{width:calc(100% - 30px)}
+  .banner{padding:19px 0}
+  .banner>svg{width:26%;max-width:122px;position:absolute;right:1%;top:13px}
+  h1{font-size:clamp(1.88rem,8.5vw,2.9rem);width:72%;margin:8px 0 13px;-webkit-text-stroke:5px #fffdfc}
+  h1 span{display:block}
+  .banner p{font-size:1rem;max-width:none}
+  section{margin:33px 0}
+  #filter{width:100%}
+  .models,.topics{grid-template-columns:1fr;gap:12px;margin-top:15px}
+  .models a{padding:15px 17px}
+  .models h3{margin-bottom:6px}
+  .topics,.panel{padding:18px}
+  .lost h1{width:100%}
+}
