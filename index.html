@@ -137,6 +137,32 @@ main>section{margin-top:38px}
 footer{justify-content:center;gap:14px}
 }
 
+
+/* Tama Finds keeps its three columns on desktop and its stacked fallback without JS. */
+.find-controls{display:none}
+@media(max-width:760px){
+  .offers.swipe{
+    display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 9px;margin-top:14px;
+  }
+  .offers.swipe::-webkit-scrollbar{display:none}
+  .swipe .offer{flex:0 0 calc(100% - clamp(44px,14vw,76px));min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+  .swipe .offer:focus-within{border-color:var(--berry)}
+  .find-controls{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:4px}
+  .find-controls button{
+    padding:0;display:grid;place-items:center;width:44px;height:44px;
+    background:var(--paper);color:var(--berry);border:1px solid #d6bdcf;
+    border-radius:50%;font-size:1rem;cursor:pointer;touch-action:manipulation;
+    box-shadow:0 2px #8050781c;
+  }
+  .find-controls button:active{background:#f1e6ff}
+  .find-controls .dot{background:none;border:0;box-shadow:none;width:36px}
+  .dot::before{content:"";width:10px;height:10px;border:1.5px solid #a07598;border-radius:50%;background:#efd9eb}
+  .dot[aria-current=true]::before{background:#be4d78;border-color:#9c375f;box-shadow:0 0 0 4px #ffdae8}
+  .find-controls .toggle{margin-left:8px;background:#f4e7fa}
+  .toggle .play,.toggle.paused .pause{display:none}
+  .toggle.paused .play{display:block}
+}
 </style>
 </head>
 <body id="top">
@@ -438,13 +464,21 @@ footer{justify-content:center;gap:14px}
 <p id="empty" role="status" hidden>No matching guides. Try a model name like Uni or Sumikko.</p>
 </div>
 </section>
-<section id="finds">
-<h2>Tama Finds</h2>
+<section id="finds" aria-labelledby="finds-title">
+<h2 id="finds-title">Tama Finds</h2>
 <p class="note">I’ve closed the Fuzzy N Chic shop, but you can still find Tama merch at <a href="https://www.doodle-pixel.com" target="_blank" rel="noopener noreferrer">Doodle Pixel</a>. <a href="announcement.html">Read my story</a>.</p>
 <div class="offers">
 <article class="offer"><a href="https://ko-fi.com/s/dc8e2b3f62" target="_blank" rel="noopener noreferrer" class="picture"><img src="images/Product.jpg" alt="Corrupted Tamagotchi Series" loading="lazy"></a><h3>Corrupted Tamagotchi Series</h3><p>One last release from me, as a parting gift to the Tama community!</p><a href="https://ko-fi.com/s/dc8e2b3f62" target="_blank" rel="noopener noreferrer" class="cta">Visit my Ko-fi<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
 <article class="offer"><a href="https://geekshare.com/products/geekshare-tamagotchi-paradise-angel-whisper-storage-pouch?aff=1404" target="_blank" rel="noopener noreferrer" class="picture"><img src="images/GeekShare.webp" alt="GeekShare" loading="lazy"></a><h3>GeekShare</h3><p>A case for your Tamagotchi Paradise, plus desk mats, Switch bags and more. Use <strong>FUZZYNCHIC</strong> for 10% off sitewide.</p><a href="https://geekshare.com/products/geekshare-tamagotchi-paradise-angel-whisper-storage-pouch?aff=1404" target="_blank" rel="noopener noreferrer" class="cta">See the Paradise case<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
 <article class="offer"><a href="https://jpfans.com/register?ref=800417581" target="_blank" rel="noopener noreferrer" class="picture"><img src="images/jpfans.jpeg" alt="JPfans" loading="lazy"></a><h3>JPfans</h3><p>Shop for Tamagotchis, toys and figures from Japan. Use my link for $86 in coupons and 50% off Mercari.</p><a href="https://jpfans.com/register?ref=800417581" target="_blank" rel="noopener noreferrer" class="cta">Shop with JPfans<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+</div>
+<div class="find-controls" role="group" aria-label="Tama Finds controls" hidden>
+  <button type="button" class="previous" aria-label="Previous find"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="next" aria-label="Next find"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="toggle" aria-label="Pause automatic rotation">
+    <svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12m8-12v12"/></svg>
+    <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l11-7Z"/></svg>
+  </button>
 </div>
 </section>
 <section id="media">
@@ -552,6 +586,85 @@ footer{justify-content:center;gap:14px}
 <span hidden id="counter">Site visits <strong id="visits"></strong></span>
 <a href="#top">Back to top<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
 </footer>
+<script>
+(() => {
+  const track = document.querySelector('#finds .offers');
+  const cards = Array.from(track.children);
+  if (cards.length < 2) return;
+  const controls = document.querySelector('.find-controls');
+  const next = controls.querySelector('.next');
+  const toggle = controls.querySelector('.toggle');
+  const mobile = matchMedia('(max-width:760px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduce.matches, visible = false, current = 0, timer;
+  const dots = cards.map((card, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', 'Show ' + card.querySelector('h3').textContent + ', ' + (i+1) + ' of ' + cards.length);
+    dot.addEventListener('click', () => move(i, true));
+    controls.insertBefore(dot, next);
+    return dot;
+  });
+
+  function schedule() {
+    clearTimeout(timer);
+    if (mobile.matches && visible && !paused && !document.hidden) {
+      timer = setTimeout(() => move(current + 1), 6000);
+    }
+  }
+  function setPaused(value) {
+    paused = value;
+    toggle.classList.toggle('paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Resume automatic rotation' : 'Pause automatic rotation');
+    schedule();
+  }
+  function stop() {
+    if (mobile.matches && !paused) setPaused(true);
+  }
+  function sync() {
+    if (!mobile.matches) return;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    const center = track.scrollLeft + (track.clientWidth - cards[0].offsetWidth) / 2;
+    current = Math.max(0, Math.min(cards.length - 1, Math.round(center / step)));
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+  }
+  function move(index, manual = false) {
+    if (manual) stop();
+    const target = cards[(index + cards.length) % cards.length];
+    const left = target.offsetLeft - cards[0].offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+    track.scrollTo({left, behavior: reduce.matches ? 'instant' : 'smooth'});
+    schedule();
+  }
+  function layout() {
+    controls.hidden = !mobile.matches;
+    if (mobile.matches) sync();
+    schedule();
+  }
+  next.addEventListener('click', () => move(current + 1, true));
+  controls.querySelector('.previous').addEventListener('click', () => move(current - 1, true));
+  toggle.addEventListener('click', () => setPaused(!paused));
+  controls.addEventListener('focusin', event => { if (event.target !== toggle) stop(); });
+  track.addEventListener('scroll', sync, {passive:true});
+  track.addEventListener('pointerdown', stop, {passive:true});
+  track.addEventListener('focusin', stop);
+  track.addEventListener('wheel', event => { if (event.deltaX) stop(); }, {passive:true});
+  document.addEventListener('visibilitychange', schedule);
+  mobile.addEventListener('change', layout);
+  reduce.addEventListener('change', () => { if (reduce.matches) setPaused(true); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.5;
+      schedule();
+    }, {threshold:0.5}).observe(track);
+  } else {
+    setPaused(true);
+  }
+  track.classList.add('swipe');
+  setPaused(paused);
+  layout();
+})();
+</script>
 <script>
   // Match resource titles and parent category names. Restore the reader's open folders after clearing.
   const search = document.querySelector('#query');
