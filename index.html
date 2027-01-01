@@ -1,49 +1,616 @@
-<html>
-  <head>
-    <title>Fuzzy N Chic</title>
-    
-  <style>
-    body {
-background: repeating-linear-gradient(
-        90deg,
-        #FFFBE0,
-        #FFFBE0 4px,
-        #FFEDE5 4px,
-        #FFEDE5 10px
-      );
-font-family: Segoe UI, Helvetica, Arial, sans-serif;
-    }
-          /* Main readable box */
-      .content-box {
-        max-width: 800px;
-        margin: 0px auto;
-        padding: 10px;
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuzzy N Chic | Tamagotchi &amp; Virtual Pet Guides</title>
+<meta name="description" content="Explore Rachel’s library of Tamagotchi and Sumikko Gurashi guides, translations, downloads, growth charts and DIY virtual pet tutorials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+<style>
+:root{--ink:#49344e;--berry:#773e70;--rose:#c4547a;--paper:#fffefa;--line:#e7d6df;--round:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:repeating-linear-gradient(90deg,#fffbe9 0 6px,#fff1e8 6px 13px);font:600 1rem/1.55 Nunito,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+body,button,input{color:var(--ink)}
+a{color:var(--berry);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:#ac345f}
+:focus-visible{outline:3px solid #8651ad;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,summary,.diy{font-family:var(--round);font-weight:600;line-height:1.18}
+h2{font-size:clamp(1.65rem,3.3vw,2rem);display:flex;align-items:center;gap:12px}
+h2:before{content:"";flex:none;width:23px;height:20px;background:#ec779b;clip-path:polygon(0 15%,15% 15%,15% 0,42% 0,42% 15%,58% 15%,58% 0,85% 0,85% 15%,100% 15%,100% 54%,85% 54%,85% 69%,72% 69%,72% 84%,58% 84%,58% 100%,42% 100%,42% 84%,28% 84%,28% 69%,15% 69%,15% 54%,0 54%)}
+img{display:block;max-width:100%;height:auto}
+.symbols,.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.skip:focus{position:absolute;top:5px;left:5px;z-index:10;background:white;padding:10px}
+.icon{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{text-align:center;position:relative;background:radial-gradient(#fff8 1.6px,transparent 1.9px) 0 0 / 20px 20px,#efe1f6}
+header:after{content:"";position:absolute;top:100%;left:0;width:100%;height:15px;background:radial-gradient(ellipse 16px 14px at 50% 0,#efe1f6 97%,transparent) center top / 32px 15px repeat-x;filter:drop-shadow(0 2px 0 #dbc2df)}
+.banner{max-width:1110px;margin:auto;position:relative;padding:34px 0 30px;isolation:isolate}
+.banner>svg{position:absolute;top:50%;width:23%;transform:translateY(-50%);z-index:-1}
+.left{left:0}.right{right:0}
+h1{font:700 clamp(3rem,7.3vw,5rem)/1.08 var(--round);letter-spacing:-.035em;color:#624372;paint-order:stroke fill;-webkit-text-stroke:9px #fffdfc;filter:drop-shadow(0 4px 0 #c6a8d3)}
+h1 span{color:#e76991}
+.intro{max-width:min(50%,520px);font-size:1.1rem;line-height:1.42;margin:17px auto 21px;text-wrap:balance}
+.social,nav,footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.social a,nav a,footer a,.diy,.offer a{display:flex;align-items:center;text-decoration:none;font-weight:800;gap:7px;color:inherit}
+.social a{font-size:.92rem;line-height:1.2;border:1.5px solid #765677;border-radius:2rem;padding:10px 14px;background:#fffdf7;box-shadow:0 3px #876990;justify-content:center}
+.social a:last-child{background:#ffe6a5}
+.social a:hover{transform:translateY(-2px);background:#fff3cc}
+.social .icon{color:#774d71}
+nav{background:#fffdfa;gap:clamp(1.3rem,5vw,3.5rem);padding:12px 0;border-bottom:1px solid #d9bedf;font-size:.94rem}
+nav a:hover,footer a:hover{text-decoration:underline}
+nav .icon{color:#a04772}
+main,footer{width:min(100% - 36px,1000px);margin:auto}
+main>section{margin-top:46px}
+main>section+section{margin-top:42px}
+.heading{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.search{border-radius:2rem;display:flex;align-items:center;gap:9px;border:1.5px solid #c8afc8;padding:0 16px;background:white;width:min(100%,310px);color:#735573}
+.search:focus-within{outline:2px solid var(--berry)}
+input{font:inherit;border:none;background:none;width:100%;height:43px;outline:none!important;padding:0;min-width:0}
+input::placeholder{color:#795f78}
+.directory,.archive,.offer{background:#fffdfaf5;border:1.5px solid #d6bdcf;border-radius:21px;box-shadow:0 5px #8050781c;overflow:hidden}
+.directory,.archive,.offers{margin-top:18px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after,.diy:after{content:"";margin-left:auto;border:solid #785574;border-width:0 2.5px 2.5px 0;width:9px;height:9px;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+details[open]>summary:after{transform:rotate(225deg) translate(-2px,-2px)}
+.diy:after{transform:rotate(-45deg)}
+.diy,.category>summary{font:600 1.28rem/1.28 var(--round);padding:14px 30px 14px 21px;gap:16px}
+.diy{background:#ffe4ed}
+.category,.archive details+details{border-top:1px solid var(--line)}
+summary:hover,.category[open]>summary,.diy:hover{background:#faf1ff;color:var(--berry)}
+summary:focus-visible,.diy:focus-visible{outline-offset:-4px}
+.badge{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--tint);border-radius:15px}
+.badge svg{width:34px;height:34px}
 
-        background: rgba(500, 0, 0, 0.06);
-        border-radius: 10px;
-
-        box-shadow: 0 10px 8px rgba(0, 0, 0, 0.2);
-         
-      }
-      
-      .instagram-media {
-  display: block;
-  margin: 0 auto !important;
-  max-width: 540px;
+.inside{padding:6px 26px 22px}
+.inside p,.inside li{margin:10px 0}
+.inside ul{list-style:none;padding:0;margin:0}
+.inside a{font-weight:800}
+.inside li{padding-left:18px;position:relative}
+.inside li:before{content:"";position:absolute;left:0;top:.64em;width:6px;height:6px;background:#d17d99;border-radius:2px}
+.inside details{border:1px solid #e7d4df;border-radius:13px;margin:10px 0;overflow:hidden}
+.inside summary,.archive summary{padding:14px 19px;background:#fff5f5;font-size:1.1rem}
+.inside summary:hover,.archive summary:hover{background:#f9e9f3}
+.sub{padding:6px 18px 10px;display:flow-root}
+.sub img{float:right;margin:10px 0 10px 20px;border-radius:12px}
+.series{max-width:min(100%,450px);margin:12px auto;border-radius:12px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:6px 25px;padding-block:8px!important}
+.models li{margin:4px 0}
+#empty{padding:20px}
+.note{margin:13px 0 0}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{padding:13px;display:flex;flex-direction:column;gap:13px}
+.offer h3{font-size:1.26rem;margin:3px 5px 0}
+.offer p{font-size:.97rem;margin:0 5px 6px}
+.offer img{width:100%;height:100%;object-fit:contain}
+.offer .picture{aspect-ratio:1.45;display:block;background:white;border-radius:12px;overflow:hidden}
+.offer:nth-child(2) .picture{background:#f6f3ff}
+.offer a.cta{justify-content:center;background:#f3e5f6;color:#613862;border-radius:11px;margin-top:auto;padding:10px;font-size:.95rem}
+.offer a.cta:hover{background:#f8d6e2}
+.archive summary{background:var(--paper);padding:18px 24px;font-size:1.27rem}
+.archive summary span{font:700 .96rem/1.5 Nunito,sans-serif;color:#735971}
+.archive summary small{font:700 .93rem Nunito,sans-serif;color:#735971;display:none}
+.story{padding:22px clamp(14px,5vw,44px);border-top:1px dashed #e8d4df}
+.story h3{font-size:1.2rem;margin-bottom:7px}
+.story img,.story iframe,.story .instagram-media,.story .tumblr-post{display:block;width:100%;max-width:min(100%,540px)!important;min-width:0!important;margin:16px auto!important;border:0;border-radius:10px}
+.story .movie{aspect-ratio:16/9;height:auto}
+.story .fb{aspect-ratio:560/429;height:auto}
+.story .direct{display:inline-block;font-size:.96rem;font-weight:800;margin-top:10px}
+footer{margin:46px auto 0;border-top:2px dashed #dbc5d2;justify-content:space-between;padding:25px 0;font-size:.93rem}
+@media(max-width:1060px){
+.banner>svg{width:22%;top:39%}.social a{font-size:.86rem;padding:10px}
+}
+@media(max-width:760px){
+.banner{padding:25px 0 24px}
+.banner>svg{top:25%;width:21%}
+.intro{font-size:1rem;margin:15px auto;max-width:58%}
+.offers{grid-template-columns:1fr}
+.offer{display:grid;grid-template-columns:35% 1fr;align-items:center}
+.offer .picture{grid-row:1/4;height:100%;width:100%;aspect-ratio:auto}
+.offer img{max-height:200px}
+.social{width:min(96%,410px);margin:auto;display:grid;grid-template-columns:1fr 1.34fr;justify-content:stretch}
+.search{width:100%}
+.models{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.archive summary span{display:none}.archive summary small{display:block}
+nav{font-size:.86rem;gap:1.2rem}nav a{gap:5px}
+.banner>svg{top:18%;width:19%}
+h1{font-size:10vw;-webkit-text-stroke:5px white;filter:drop-shadow(0 3px 0 #c6a8d3)}
+.intro{max-width:92%;font-size:.97rem;margin:23px auto 17px}
+.social{width:min(93%,370px);gap:9px}
+.social a{padding:9px 4px;font-size:clamp(.75rem,3.6vw,.91rem);gap:5px}
+main,footer{width:calc(100% - 28px)}
+main>section{margin-top:38px}
+.diy,.category>summary{font-size:1.08rem;padding:14px 17px 14px 11px;gap:11px}
+.badge{height:37px;width:37px;border-radius:12px}.badge svg{width:29px;height:29px}
+.inside{padding:4px 11px 12px}.sub{padding:3px 10px 8px}
+.sub img{float:none;margin:10px auto}
+.inside summary,.archive summary{padding:15px;font-size:1.06rem}
+.offer{display:flex;align-items:stretch}
+.offer .picture{aspect-ratio:1.55;height:auto}
+.offer img{max-height:none}
+footer{justify-content:center;gap:14px}
 }
 
-  </style>
+</style>
+</head>
+<body id="top">
+<a href="#guides" class="skip">Skip to guides</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+<defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" stroke="#43645b" stroke-opacity=".16" fill="none"/></pattern>
+  <path id="shine" d="M0-14Q2-2 11 0Q2 2 0 14Q-2 2-11 0Q-2-2 0-14Z" fill="#ffe690" stroke="#765772" stroke-width="2" stroke-linejoin="round"/>
+  <path id="heart" fill="#fc85a4" d="M0-5Q-9-15-13-6Q-16 1 0 11Q16 1 13-6Q9-15 0-5Z"/>
+  <g id="gem" stroke-width="2.7"><circle r="9" fill="#c795bc"/><circle cy="-2" r="8.5" fill="#ffed9f"/><path d="M-4-4l2-2" stroke="white"/></g>
+  <g id="shell" stroke="#583955" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0-91C-42-91-81-23-81 17C-81 68-46 91 0 91S81 68 81 17C81-23 42-91 0-91Z" fill="#e486a8"/>
+    <path d="M0-91C-44-91-81-22-81 16C-81 58-48 81-4 81C45 81 76 56 76 9C76-26 40-91 0-91Z" fill="#ffbacc" stroke="none"/>
+    <path d="M0-91C-42-91-81-23-81 17C-81 68-46 91 0 91S81 68 81 17C81-23 42-91 0-91Z" fill="none"/>
+    <path d="M-53-35q10-19 22-27M-23-68l4-2" stroke="#fff8f0" stroke-width="6"/>
+    <path d="M-56-31q0-14 14-14h84q14 0 14 14v61q0 13-13 13h-86q-13 0-13-13Z" fill="#fff9e9" stroke-width="3.5"/>
+    <rect x="-46" y="-35" width="92" height="68" rx="7" fill="#c7efd7" stroke-width="3"/>
+    <path d="M-43-27Q-43-32-38-32H39Q43-32 43-27H-37V30Q-43 30-43 25Z" fill="#99c6b6" stroke="none"/>
+    <rect x="-45" y="-34" width="90" height="66" rx="7" fill="url(#dots)" stroke="none"/>
+    <use href="#gem" x="-30" y="57"/><use href="#gem" y="64"/><use href="#gem" x="30" y="57"/>
+    <use href="#heart" transform="translate(0 -64) scale(.74)" stroke-width="3.5"/>
+    <use href="#shine" transform="translate(-67 6) scale(.66)"/><use href="#shine" transform="translate(67 6) scale(.66)"/>
+  </g>
+  <symbol id="egg" viewBox="0 0 260 260">
+    <ellipse cx="124" cy="238" rx="70" ry="7" fill="#714d87" opacity=".13"/>
+    <g transform="translate(123 136) rotate(-13)" stroke="#583955" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-79q4-48 53-20q19 13 41 5" fill="none" stroke-width="7" stroke-dasharray="1 8"/>
+      <path d="M0-79q4-48 53-20q19 13 41 5" stroke="#fffdf4" fill="none" stroke-width="3" stroke-dasharray="1 6"/>
+      <path transform="translate(-3 24)" d="M94-126l5-11 8 10 13 1-6 11 4 13-13-2-11 7-2-13-10-7Z" fill="#ffdd72" stroke-width="3"/>
+      <use href="#shell"/>
+      <g stroke="none" transform="translate(-30 -21) scale(4)">
+        <path fill="#47334b" d="M1 1h2v1h1v1h1v1h5V3h1V2h1V1h2v5h1v5h-1v1h-2v1H3v-1H1v-1H0V6h1Z"/>
+        <path fill="#fff9e9" d="M2 3h1v1h1v1h7V4h1V3h1v4h1v3h-1v1h-2v1H4v-1H2v-1H1V7h1Z"/>
+        <path fill="#47334b" d="M4 7h1v2H4zm6 0h1v2h-1zM6 9h1v1h1V9h1v1H8v1H7v-1H6Z"/>
+        <path d="M2 9h2v1H2zm9 0h2v1h-2z" fill="#ef91a2"/>
+      </g>
+    </g>
+    <use href="#shine" x="36" y="57"/><use href="#shine" x="223" y="171"/>
+    <path d="M22 98l-10-3m15-8-7-9M202 205l10 6" stroke="#a472ac" stroke-linecap="round" stroke-width="4"/>
+  </symbol>
+  <symbol id="console" viewBox="0 0 260 260" stroke="#583955" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="139" cy="238" rx="74" ry="7" fill="#714d87" opacity=".13" stroke="none"/>
+    <g transform="translate(136 134) rotate(13)" stroke-width="4">
+      <path d="M-48-83h96q17 0 17 17V54Q65 91 27 91h-75q-18 0-18-18V-65q0-18 18-18Z" fill="#7ac2b9"/>
+      <path d="M-50-92h95q17 0 17 17V42Q62 81 23 81h-73q-17 0-17-17V-75q0-17 17-17Z" fill="#aaebd9"/>
+      <path d="M-58-55v-19q0-9 10-9h16m10 0h5" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect x="-50" y="-70" width="96" height="84" rx="12" fill="#fcf4ff" stroke-width="3.5"/>
+      <rect x="-40" y="-60" width="76" height="62" rx="5" fill="#d3c5fa" stroke-width="3"/>
+      <rect x="-39" y="-59" width="74" height="60" rx="5" fill="url(#dots)" stroke="none"/>
+      <g transform="translate(-30 -49) scale(5)" stroke="none">
+        <path fill="#583955" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"/>
+        <path fill="#ff8dab" d="M2 2V1h2v1h1v1h1V2h1V1h2v1h1v3H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V2Z"/>
+        <path fill="#fff7eb" d="M2 2h2v1H3v1H2Z"/>
+      </g>
+      <path d="M-40 26h12v11h11v12h-11v11h-12V49h-11V37h11Z" fill="#9478af" stroke-width="3"/>
+      <circle cx="12" cy="48" r="10" fill="#ff99b6" stroke-width="3"/><circle cx="36" cy="34" r="10" fill="#ffdc86" stroke-width="3"/>
+      <path d="M-9 69h11m9 0h11" stroke-width="4"/>
+    </g>
+    <use href="#shine" x="42" y="79"/><use href="#shine" x="224" y="190"/>
+    <use href="#heart" transform="translate(70 33) rotate(-16) scale(1.16)" stroke-width="2.4"/>
+    <path d="M223 51l8-11m3 23 13-5M29 183l-11 6" stroke="#a472ac" stroke-width="4"/>
+  </symbol>
+</defs>
+</svg>
 
-    <div style="
-  width: 100%;
-  background-color: #E3CCE0;
-  padding: 4px;
-  text-align: center;
-">
-         <h1 style="text-align: center;">FUZZY N CHIC</h1>
-
-      <!-- TRAFFIC TRACKER START -->
-<h3>Site visits: <span id="visits">Loading...</span></h3>
+<header>
+<nav aria-label="On this page">
+<a href="#guides"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Guides</a>
+<a href="#finds"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Tama Finds</a>
+<a href="#media"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 8h4v4H7zM15 8h2m-2 4h2M7 16h10"/></svg>Media</a>
+</nav>
+<div class="banner">
+<svg aria-hidden="true" class="left" viewBox="0 0 260 260"><use href="#egg"/></svg>
+<svg aria-hidden="true" class="right" viewBox="0 0 260 260"><use href="#console"/></svg>
+<h1>Fuzzy <span>N</span> Chic</h1>
+<p class="intro">Hi, I’m Rachel! Welcome to my little library of Tamagotchi guides, charts, translations and downloads.</p>
+<div class="social">
+<a href="aboutme.html"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg>About Me</a>
+<a href="https://www.memoa.app/collection/697b7650aff826bc2fb7fc9f" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2c-5 0-9 9-9 13 0 9 18 9 18 0 0-4-4-13-9-13Z"/><rect x="8" y="8" width="8" height="6" rx="1"/><path d="M9 17h.1m3 0h.1m3 0h.1"/></svg>My Tama Collection</a>
+<a href="https://www.instagram.com/fuzzynchic_rachel/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.1"/></svg>Instagram</a>
+<a href="https://ko-fi.com/fuzzynchic" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 8h14v6q0 7-7 7t-7-7ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2m6-2v2"/></svg>Buy me a coffee</a>
+</div>
+</div>
+</header>
+<main>
+<section id="guides" aria-labelledby="resource-title">
+<div class="heading">
+<h2 id="resource-title">Resources &amp; Guides</h2>
+<label class="search" hidden><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search guides" type="search" placeholder="Search guides and devices" id="query"></label>
+</div>
+<div class="directory">
+<a class="diy" href="DIY.html"><span class="badge" style="--tint:#fff9f3"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="#573951" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="m7 4 19 19-3 3L4 7 3 3Z"/><path fill="#fecc75" d="M20 20l3-3 6 6q3 3 0 6t-6 0l-6-6Z"/><path fill="#98dcd1" d="M28 9a7 7 0 0 1-9 7L8 28q-5 4-7-1-1-2 2-4l12-11a7 7 0 0 1 9-9l-4 4 4 4 4-4Z"/><path d="m6 25 1-1"/></svg></span><span>Build Your Own Virtual Pets (Tamagotchi, Pokémon &amp; More!)</span></a>
+<details class="category">
+<summary><span class="badge" style="--tint:#f1e6ff"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="#573951" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#shell" transform="translate(16 16) scale(.158)"/><path fill="#f080a5" stroke-width="1" d="M16 14q-5-4-4 1l4 4 4-4q1-5-4-1Z"/></svg></span>Tamagotchi</summary>
+<div class="inside">
+<details>
+<summary>Guides, downloads and translations by model</summary>
+<div class="sub">
+<ul class="models">
+<li><a href="tamaparadise.html">Tamagotchi Paradise &amp; My Lab Tamagotchi</a></li>
+<li><a href="tamauni.html">Tamagotchi Uni</a></li>
+<li><a href="tamasmart.html">Tamagotchi Smart</a></li>
+<li><a href="tamapix.html">Tamagotchi Pix</a></li>
+<li><a href="tamameets.html">Tamagotchi Meets / On / 썸 (Some)</a></li>
+<li><a href="tamamix.html">Tamagotchi m!x</a></li>
+<li><a href="tama4u.html">Tamagotchi 4U &amp; 4U+</a></li>
+<li><a href="tamafriends.html">Tamagotchi Friends</a></li>
+<li><a href="tamaps.html">Tamagotchi P's &amp; Pocket Designer</a></li>
+<li><a href="tamaid.html">Tamagotchi iD &amp; iD L</a></li>
+<li><a href="tamapluscolor.html">Tamagotchi Plus Color</a></li>
+<li><a href="tamaconnection.html">Tamagotchi Connection Series (V1–V6 &amp; Tama-Go)</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Other Tamagotchi guides</summary>
+<div class="sub">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/026B5C5AgjYmVcUPcjsFfbQbQ#backlight_mod_tutorial" rel="noopener noreferrer" target="_blank">Tamagotchi Backlight Mod Tutorial</a> <br/>Learn how to add a backlight to your Vintage and Connection Tamagotchis! <br/><a href="https://www.icloud.com/iclouddrive/06f30RXHybPu_zH_prTArpQdw#attiny" rel="noopener noreferrer" target="_blank">This is the ATtiny file</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/057idD4EkQWf3DHDB5KM7yQSQ#Gudetama_Deaths" rel="noopener noreferrer" target="_blank">Gudetama x Tamagotchi Deaths Guide</a>  <br/>Created by Rachel for Fuzzy N Chic</li>
+<li><a href="tamaeevee.html">Eevee x Tamagotchi Guides</a></li>
+<li><a href="https://www.tamatalk.com/threads/santaclautchi-guide.201117/#post-3386787" rel="noopener noreferrer" target="_blank">Santagotchi</a></li>
+<li><a href="https://www.tapatalk.com/groups/tamazone/tamagotchi-restaurant-guide-t24316.html" rel="noopener noreferrer" target="_blank">Tamagotchi Restaurant</a>  <br/>Guide by Ra on TamaZone</li>
+<li><a href="http://neomametchi-logs.freeforums.net/board/20/tamagotchi-version-guides" rel="noopener noreferrer" target="_blank">More Tamagotchi Guides on Neomametchi</a></li>
+<li><a href="https://tamatown.com/" rel="noopener noreferrer" target="_blank">TamaTown</a>  <br/>Has loads of guides and FAQs</li>
+</ul>
+</div>
+</details>
+<ul>
+<li><a href="https://maragotchi.itch.io/tamaemu" rel="noopener noreferrer" target="_blank">Tamaemu</a> by Maragotchi is an emulator that allows you to play popular color Tamagotchi models in your browser.</li>
+<li><a href="https://tamagotchicenter.com/" rel="noopener noreferrer" target="_blank">Tamagotchi Center</a> offers mods for Connection, Meets, Pix and Paradise.</li>
+<li>Not sure which colour-screen Tamagotchi to get? Check out <a href="https://disposablepie.notion.site/disposablepie/c2358f7839f141d7ab1cb8dea1fade7f?v=148399e5212549d69c4de8cf259cc605" rel="noopener noreferrer" target="_blank">Tamagotchi Color Comparison Site</a> by u/disposablepie.</li>
+<li><a href="https://www.icloud.com/iclouddrive/034FPJAHiwtsUpxW8RZPoZGLQ#Faceplates_by_Heidi" rel="noopener noreferrer" target="_blank">Transparent PNG faceplate templates</a> that you can use to design your own faceplates for various Tamagotchi and Sumikko models. Credit to <a href="https://www.instagram.com/aprincessofmars/" rel="noopener noreferrer" target="_blank">@aprincessofmars</a></li>
+<li><a href="https://youtu.be/xdTEvFVg_Ws?si=XWfZOsSCIudh5sMX" rel="noopener noreferrer" target="_blank">Video tutorial on how to print faceplates yourself</a></li>
+</ul>
+</div>
+</details>
+<details class="category">
+<summary><span class="badge" style="--tint:#e2f7ed"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="#573951" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="#a4dec1" d="M14 5Q13 0 18 2l2 3Q25 1 25 7l-2 2q10 14 1 18-17 6-21-4Q0 10 14 5Z"/><path d="M11 15v1m10-1v1"/><ellipse fill="#ffe298" cx="16" cy="19" rx="3" ry="1.8"/><path d="M9 20h1m12 0h1" stroke="#e98899"/></svg></span>Sumikko Gurashi Digital Toy Series</summary>
+<div class="inside">
+<p>Downloads and guides for Takara Tomy’s Sumikko Gurashi digital toys.</p>
+<img loading="lazy" src="images/Sumikko_Series.webp" alt="Sumikko Gurashi Pets" class="series">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/076AVAZFcF2c-gEjOx2wILs6g#All_SumikkoTemplates_580Res" rel="noopener noreferrer" target="_blank">Printable faceplate templates for all Sumikko devices on one page</a></li>
+</ul>
+<details>
+<summary>Sumikko Gacha</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Gacha.webp" alt="Sumikko Gacha" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/02elDagDbH79lBmx3t1kUJBGw#Sumikko_Gacha_English_Guide" rel="noopener noreferrer" target="_blank">English Translation Guide</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://youtu.be/qP_r07M4isw?si=rufqGytXG51dIWsS" rel="noopener noreferrer" target="_blank">Video Gameplay Tutorial</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Smartphone</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Sumaho.webp" alt="Sumikko Sumaho" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/006OA77qi53XRwht_VMBgk-Fg#Sumikko_Smartphone" rel="noopener noreferrer" target="_blank">English Translation Guide</a> – Translated by Rachel for Fuzzy N Chic</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Friend</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Friend.webp" alt="Sumikko Friend" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/032xt1PPB6gAsiRB2Kk8phGdg#Sumikko_Friend_Manual_EN" rel="noopener noreferrer" target="_blank">English Translation Guide</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://www.icloud.com/iclouddrive/0e26I1YR2t-43kx8VFz4y89YQ#sumikkofriend_manual_jp" rel="noopener noreferrer" target="_blank">Original Japanese Guide</a></li>
+<li><a href="https://youtu.be/hSPo9L9a4eA" rel="noopener noreferrer" target="_blank">How to Play Video Tutorial</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/009pLOcMt5LQjcWEF8jn56-Dg#Sumikko_Friend_Passwords" rel="noopener noreferrer" target="_blank">Password Codes</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Water</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Water.webp" alt="Sumikko Water" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/084VXeMX3HgbQUmhvwDv9lI3Q#Sumikko_Water_Guide_English" rel="noopener noreferrer" target="_blank">English Translation Guide with Password Codes</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://www.icloud.com/iclouddrive/0bcvdJllgvpDk6CGGJDZWXL8A#sumikkowater_manual" rel="noopener noreferrer" target="_blank">Original Japanese Guide</a></li>
+<li><a href="https://youtu.be/OEr9LMDLpK0?si=KRrhUW6cB0lTeZKe" rel="noopener noreferrer" target="_blank">How to Play Video Tutorial</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/0b1I8VGgQGFhilrsWHfanI8kA#NewTemplate_SumikkoWater" rel="noopener noreferrer" target="_blank">Faceplate Template</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Mikke</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Mikke.webp" alt="Sumikko Mikke" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/06eI4afRvR5nn19JSzDzWdFNA#Sumikko_Mikke_English_Guide" rel="noopener noreferrer" target="_blank">English Translation Guide with Password Codes</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://youtu.be/bDZAUPIBuK4" rel="noopener noreferrer" target="_blank">Unboxing &amp; Review Video</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/03fT-vIcCJmGH0ZnU8Xck56OA#Sumikko_Mikke_Template" rel="noopener noreferrer" target="_blank">Faceplate Template</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Catch</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Catch.webp" alt="Sumikko Catch" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/0b48w4w9mt_J52nEl977CnJ0w#Sumikko_Catch_English_Guide" rel="noopener noreferrer" target="_blank">English Translation Guide with Password Codes</a> – Translated by Rachel for Fuzzy N Chic and image editing by Kamila <a href="https://www.instagram.com/koishigotchi/" rel="noopener noreferrer" target="_blank">@koishigotchi</a></li>
+<li><a href="https://youtu.be/Td0-YUgX-Xs" rel="noopener noreferrer" target="_blank">Unboxing &amp; Review Video</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/0bfvg_aOl9Iyqmf8kH8WlRXWA#individual_faceplates" rel="noopener noreferrer" target="_blank">Printable Faceplates</a> created by <a href="https://www.instagram.com/aprincessofmars/" rel="noopener noreferrer" target="_blank">@aprincessofmars</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Sagashi</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Sagashi.webp" alt="Sumikko Sagashi" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/025gOITxgCWXTseEnJORof-RQ#Sumikko_Sagashi_Guide" rel="noopener noreferrer" target="_blank">English Translation Guide</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://www.icloud.com/iclouddrive/061XkUHnIsMryLg314jY55GSQ#Faceplates" rel="noopener noreferrer" target="_blank">Printable Faceplates</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Sumikko Atsume</summary>
+<div class="sub">
+<img loading="lazy" src="images/Sumikko_Atsume.webp" alt="Sumikko Atsume" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/07112boF9zzTmYOWFpU-O2CSw#Sumikko_Atsume_Guide_v3" rel="noopener noreferrer" target="_blank">English Translation Guide</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://www.icloud.com/iclouddrive/0f8Zl1V2NZlj2RY3fkIGbF1Ug#Faceplates" rel="noopener noreferrer" target="_blank">Printable Faceplates</a></li>
+</ul>
+</div>
+</details>
+</div>
+</details>
+<details class="category">
+<summary><span class="badge" style="--tint:#fff0cd"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="#573951" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="#f4ad74" d="M5 12Q5-2 11 6l5 3 6-4q6-5 5 9 8 14-11 14T5 12Z"/><path d="M10 16v1m12-1v1m-9 3q2 2 3 0 1 2 3 0"/><path d="M7 20h2m14 0h2" stroke="#fbecb9"/></svg></span>Other Odd Pets</summary>
+<div class="inside">
+<details>
+<summary>Punitapi Chan</summary>
+<div class="sub">
+<img loading="lazy" src="images/punitapichan.webp" alt="Punitapi Chan" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/073Bko0eQyRbBmnunZnfU3OFw#punitapi_chan_manual_v2" rel="noopener noreferrer" target="_blank">Gameplay Guide</a> – Created for Fuzzy N Chic. Translation by Rachel, image editing by <a href="https://www.instagram.com/koishigotchi/" rel="noopener noreferrer" target="_blank">@koishigotchi</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/026FMEW1e9G4qjr90h9h8IQCQ#Punitapi_Chan_Progress_Guide" rel="noopener noreferrer" target="_blank">Progress Guide</a> – Created by Rachel for Fuzzy N Chic</li>
+<li><a href="https://www.icloud.com/iclouddrive/085x2-EbHpfuLPjJQCBK7WYRQ#Secret_Codes" rel="noopener noreferrer" target="_blank">Secret Codes</a> – Credit to <a href="https://twitter.com/gmman_bzflag?lang=en" rel="noopener noreferrer" target="_blank">Slinky Ramune</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Pocket Room Sanrio Characters</summary>
+<div class="sub">
+<img loading="lazy" src="images/pocketsanrio.jpg" alt="Pocket Room Sanrio Characters" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/09dIZnB6kjt8NX6BwAHZy6M-w#Sanrio_Pocket_Room_Guide" rel="noopener noreferrer" target="_blank">Full Gameplay User Manual</a> – Translated from the official Japanese guide</li>
+<li><a href="https://youtu.be/XCPlncGnftE" rel="noopener noreferrer" target="_blank">Video Gameplay Tutorial</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Tamagezi</summary>
+<div class="sub">
+<img loading="lazy" src="images/tamagezi.webp" alt="Tamagezi" width="150">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/049IFPuRabwl6D50F5juOGuRw#Tamagezi_English_Manual" rel="noopener noreferrer" target="_blank">Official Manual in English</a> – Translated by Rachel for Fuzzy N Chic</li>
+<li><a href="https://tamatown.com/guides/tamagezi/" rel="noopener noreferrer" target="_blank">Other guides</a> from TamaTown</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Human Player &amp; Mirai Scope</summary>
+<div class="sub">
+<img loading="lazy" src="images/humanplayer.webp" alt="Human Player" width="150">
+<p>I created all the guides in this section for Fuzzy N Chic.</p>
+<ul>
+<li><a href="humanplayer_review.html">Blog Review about Human Player</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/08cbQ06i7J3N-h1DBx5ca_Brg#Human_Player_Guide" rel="noopener noreferrer" target="_blank">Human Player English Translation Guide</a></li>
+<li><a href="humanplayer_status.html">Status/Activity Translations</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/053txSDuc3uC8O_Kf8_Jivu7g#Mirai_Scope_English_Translation_Guide_v3" rel="noopener noreferrer" target="_blank">Mirai Scope English Translation Guide</a></li>
+</ul>
+</div>
+</details>
+<details>
+<summary>Miscellaneous</summary>
+<div class="sub">
+<ul>
+<li><a href="https://www.icloud.com/iclouddrive/017wYPCI5QziFyIhE0sJQGOUw#Otoizm_2006_Konami_Instruction_Manual_English_(1)" rel="noopener noreferrer" target="_blank">Otoizm 2006 Konami – English Instruction Manual</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/0d5pGE4OAeHCSBnVBctGTjdzQ" rel="noopener noreferrer" target="_blank">Jinsei Candy 120% English Translation Guide</a> – Created by Rachel for Fuzzy N Chic</li>
+<li><a href="https://www.icloud.com/iclouddrive/040cZlH7N7q_pVxbrAIgb-P4w#Motchimaruzu_Characters_Personalities" rel="noopener noreferrer" target="_blank">Motchimaruzu Character Growth Chart / Personality Chart</a> – Created by <a href="https://www.instagram.com/sammytchi_827/" rel="noopener noreferrer" target="_blank">@sammytchi_827</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/0c1COIkjwdau0Xk74L2OwBlRg#Motchimaruzu_Hamster_Pet_Recipe_Guide" rel="noopener noreferrer" target="_blank">Motchimaruzu Recipe Guide</a> – Credit to NewEngland Toys</li>
+<li><a href="https://www.mintmaker.net/products/ch341a-reader/dimcardtool-tutorial" rel="noopener noreferrer" target="_blank">DiM Card Tool Guide</a> – How to reprogram Digimon DiM cards and Tamagotchi SmaCards</li>
+<li><a href="https://www.icloud.com/iclouddrive/0d1vn1uN0ZqdZdI6yPMmOUTRw#My_Life_Scanned_Guide_Book" rel="noopener noreferrer" target="_blank">My Life Guidebook</a></li>
+<li><a href="https://www.icloud.com/iclouddrive/057hlE3rxIW6sWo4m5N3ByghQ#20th_Anniversary_Digimon_Manual_English" rel="noopener noreferrer" target="_blank">Digimon Ver. 20th Anniversary (English Translated Manual)</a> – Credit to Sinobali</li>
+<li><a href="https://www.icloud.com/iclouddrive/052VUbim_2Qh9FSvLjoCApxjw#DigiMan_Translation_Guide" rel="noopener noreferrer" target="_blank">DigiMan English Translation Guide</a> – Created by Fuzzy N Chic</li>
+<li><a href="https://docs.google.com/document/d/1uwBVJps1bM79eCDE4fGD9CQ8_6UumURZ/edit?fbclid=IwAR0DZLpHX6faDMhXgAI5CcUFMdsu_LrtXH6JI-zBKTJsZzCN820d81jhf6s" rel="noopener noreferrer" target="_blank">PuniRunes Guide</a> – <a href="https://www.reddit.com/user/catzfuhdays/" rel="noopener noreferrer" target="_blank">Credit to u/catzfuhdays</a></li>
+<li><a href="https://web.archive.org/web/20081226194739/http://www.peppersoup.net/tamasquare/keroppi.php" rel="noopener noreferrer" target="_blank">Keroppi Virtual Pet Guide</a></li>
+</ul>
+</div>
+</details>
+</div>
+</details>
+<p id="empty" role="status" hidden>No matching guides. Try a model name like Uni or Sumikko.</p>
+</div>
+</section>
+<section id="finds">
+<h2>Tama Finds</h2>
+<p class="note">I’ve closed the Fuzzy N Chic shop, but you can still find Tama merch at <a href="https://www.doodle-pixel.com" target="_blank" rel="noopener noreferrer">Doodle Pixel</a>. <a href="announcement.html">Read my story</a>.</p>
+<div class="offers">
+<article class="offer"><a href="https://ko-fi.com/s/dc8e2b3f62" target="_blank" rel="noopener noreferrer" class="picture"><img src="images/Product.jpg" alt="Corrupted Tamagotchi Series" loading="lazy"></a><h3>Corrupted Tamagotchi Series</h3><p>One last release from me, as a parting gift to the Tama community!</p><a href="https://ko-fi.com/s/dc8e2b3f62" target="_blank" rel="noopener noreferrer" class="cta">Visit my Ko-fi<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article class="offer"><a href="https://geekshare.com/products/geekshare-tamagotchi-paradise-angel-whisper-storage-pouch?aff=1404" target="_blank" rel="noopener noreferrer" class="picture"><img src="images/GeekShare.webp" alt="GeekShare" loading="lazy"></a><h3>GeekShare</h3><p>A case for your Tamagotchi Paradise, plus desk mats, Switch bags and more. Use <strong>FUZZYNCHIC</strong> for 10% off sitewide.</p><a href="https://geekshare.com/products/geekshare-tamagotchi-paradise-angel-whisper-storage-pouch?aff=1404" target="_blank" rel="noopener noreferrer" class="cta">See the Paradise case<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article class="offer"><a href="https://jpfans.com/register?ref=800417581" target="_blank" rel="noopener noreferrer" class="picture"><img src="images/jpfans.jpeg" alt="JPfans" loading="lazy"></a><h3>JPfans</h3><p>Shop for Tamagotchis, toys and figures from Japan. Use my link for $86 in coupons and 50% off Mercari.</p><a href="https://jpfans.com/register?ref=800417581" target="_blank" rel="noopener noreferrer" class="cta">Shop with JPfans<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+</div>
+</section>
+<section id="media">
+<h2>Media</h2>
+<div class="archive">
+<details>
+<summary>2026 <span>The New York Times, The Straits Times &amp; Her World</span><small>3 features</small></summary>
+<article class="story"><h3>November · The New York Times</h3>
+<p>I was featured in <a href="https://www.nytimes.com/2026/11/21/arts/tamagotchis-comeback.html" target="_blank" rel="noopener noreferrer">The New York Times</a>! You may need a subscription to read the article.</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgGrNVem9Zv/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" data-instgrm-captioned><a href="https://www.instagram.com/p/DgGrNVem9Zv/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by Sarah Bahr (@smbahr14)</a></blockquote>
+<a href="https://www.instagram.com/p/DgGrNVem9Zv/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @smbahr14</a>
+</article>
+<article class="story"><h3>April · The Straits Times</h3>
+<p>I guess it must have been a slow news day, because The Straits Times talked about Tamagotchis again and put me in a tiny corner this time lol.</p>
+<img src="images/straitstimes.jpeg" alt="April · The Straits Times clipping" loading="lazy">
+</article>
+<article class="story"><h3>March · Her World</h3>
+<p>I was featured in the March issue of Her World! <a href="https://www.herworld.com/pov/retro-video-games-are-back-and-millennials-are-leading-its-revival" target="_blank" rel="noopener noreferrer">Read the article</a>.</p>
+<img src="images/herworld.jpg" alt="March · Her World clipping" loading="lazy">
+</article>
+</details>
+<details>
+<summary>2025 <span>Channel 8, MoneySmart &amp; Uchify</span><small>3 features</small></summary>
+<article class="story"><h3>September · Channel 8</h3>
+<p>Mediacorp interviewed me again, this time for Channel 8!</p>
+<iframe loading="lazy" class="movie" src="https://www.youtube.com/embed/ZA-u2gaEjvk?si=9NI8RWz8J5QkJLqY" title="September · Channel 8" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a href="https://youtu.be/ZA-u2gaEjvk?si=9NI8RWz8J5QkJLqY" target="_blank" rel="noopener noreferrer" class="direct">Watch on YouTube</a>
+</article>
+<article class="story"><h3>June · MoneySmart</h3>
+<p>MoneySmart asked me whether Tamagotchis make good investments. You can also <a href="https://sg.news.yahoo.com/meet-collector-180-tamagotchis-one-084343800.html?" target="_blank" rel="noopener noreferrer">read the article on Yahoo News</a>.</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DKbzdxOSJto/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DKbzdxOSJto/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by MoneySmart.SG (@moneysmartsg)</a></blockquote>
+<a href="https://www.instagram.com/reel/DKbzdxOSJto/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @moneysmartsg</a>
+</article>
+<article class="story"><h3>February · Uchify</h3>
+<p>Uchify came over and were amazed by my collection!</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGnMSU3yfOm/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DGnMSU3yfOm/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by Uchify (@uchify.sg)</a></blockquote>
+<a href="https://www.instagram.com/reel/DGnMSU3yfOm/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @uchify.sg</a>
+</article>
+</details>
+<details>
+<summary>2024 <span>CNA, Lianhe Zaobao, ABC Asia, National Museum of Singapore &amp; more</span><small>6 features</small></summary>
+<article class="story"><h3>December · CNA</h3>
+<p>I was also featured in <a href="https://www.channelnewsasia.com/today/in-pixels/tamagotchi-cassette-player-gen-z-millennials-retro-gadgets-photo-essay-pictures-4826346" target="_blank" rel="noopener noreferrer">CNA’s photo essay on retro gadgets</a>!</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DEMLKBvpk2_/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="https://www.instagram.com/p/DEMLKBvpk2_/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by CNA (@channelnewsasia)</a></blockquote>
+<a href="https://www.instagram.com/p/DEMLKBvpk2_/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @channelnewsasia</a>
+</article>
+<article class="story"><h3>November · Lianhe Zaobao</h3>
+<p>I was featured in <a href="https://www.zaobao.com.sg/lifestyle/gen/story20241121-5365772" target="_blank" rel="noopener noreferrer">Lianhe Zaobao</a>, a Chinese-language newspaper in Singapore.</p>
+<img src="images/lianhe.png" alt="November · Lianhe Zaobao clipping" loading="lazy">
+</article>
+<article class="story"><h3>October · ABC Asia</h3>
+<p>I had an interview with ABC Asia. <a href="https://www.abc.net.au/asia/tamagotchis-from-90s-craze-to-lifelong-obsession/104463892" target="_blank" rel="noopener noreferrer">Read the article</a>.</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DBF1l0HKsF3/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DBF1l0HKsF3/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by ABC Asia (@abcasia)</a></blockquote>
+<a href="https://www.instagram.com/reel/DBF1l0HKsF3/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @abcasia</a>
+</article>
+<article class="story"><h3>July · The Straits Times</h3>
+<p>When my collection was on display at the National Museum, <a href="https://www.straitstimes.com/life/arts/tamagotchi-collector-rachel-liew-finds-comfort-in-virtual-pets" target="_blank" rel="noopener noreferrer">The Straits Times featured me</a> and of course they mentioned the exhibition. ;)</p>
+<img src="images/newspaper.jpeg" alt="July · The Straits Times clipping" loading="lazy">
+</article>
+<article class="story"><h3>July · National Museum of Singapore</h3>
+<p>The MOST WONDERFUL thing happened. I lent my collection to the National Museum of Singapore for display!</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DAGRMoeq6CI/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" data-instgrm-captioned><a href="https://www.instagram.com/p/DAGRMoeq6CI/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by National Museum of Singapore (@natmuseum_sg)</a></blockquote>
+<a href="https://www.instagram.com/p/DAGRMoeq6CI/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @natmuseum_sg</a>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DCwiHEihY-4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DCwiHEihY-4/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by Rachel | Owner of &gt;200 virtual pets (@fuzzynchic_rachel)</a></blockquote>
+<a href="https://www.instagram.com/reel/DCwiHEihY-4/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @fuzzynchic_rachel</a>
+</article>
+<article class="story"><h3>January · Tama-Palace</h3><p>You know you’ve hit a milestone when one of the most popular Tamagotchi blogs features you!</p><div class="tumblr-post" data-did="9ea671fd107ad086d69fdcceb1f69c70a838ef6f" data-href="https://embed.tumblr.com/embed/post/ryf2HPTWtDjL1HoH3RJ3MQ/739865533365780480"><a href="https://tamapalace.tumblr.com/post/739865533365780480/fuzzy-n-chic-rachel-shows-off-tamagotchi" rel="noopener noreferrer" target="_blank">Read the feature on Tama-Palace</a></div></article>
+</details>
+<details>
+<summary>2023 <span>iCollectOKDK, Mediacorp &amp; MOSG</span><small>3 features</small></summary>
+<article class="story"><h3>September · iCollectOKDK</h3>
+<p>The hosts were so friendly and made the whole session feel cosy! I loved their presentation style and the angle they took with the interview.</p>
+<iframe loading="lazy" class="movie" src="https://www.youtube.com/embed/gj1YCSlezVM?si=s52XqI4AjDfNdghE" title="September · iCollectOKDK" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a href="https://youtu.be/gj1YCSlezVM?si=s52XqI4AjDfNdghE" target="_blank" rel="noopener noreferrer" class="direct">Watch on YouTube</a>
+</article>
+<article class="story"><h3>May · Mediacorp</h3>
+<p>My very first time on NATIONAL TV!! I was so excited about this one. Thank you, Mediacorp!</p>
+<iframe loading="lazy" class="movie" src="https://www.youtube.com/embed/JhXZ-U7bFM0?si=uYam0-mMGHfafciX" title="May · Mediacorp" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a href="https://youtu.be/JhXZ-U7bFM0?si=uYam0-mMGHfafciX" target="_blank" rel="noopener noreferrer" class="direct">Watch on YouTube</a>
+</article>
+<article class="story"><h3>April · MOSG</h3>
+<p>I was interviewed by MOSG!</p>
+<iframe loading="lazy" class="movie" src="https://www.youtube.com/embed/z8nQLnolArU?si=ltEfOXznOVRWEj7p" title="April · MOSG" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a href="https://youtu.be/z8nQLnolArU?si=ltEfOXznOVRWEj7p" target="_blank" rel="noopener noreferrer" class="direct">Watch on YouTube</a>
+</article>
+</details>
+<details>
+<summary>2022 <span>HYPE Singapore &amp; Youthopia SG</span><small>2 features</small></summary>
+<article class="story"><h3>September · HYPE Singapore</h3>
+<p>The mass communication students at Nanyang Polytechnic interviewed me for their magazine. It was so cool to share my childhood with them!</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CiPv7MajRgA/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" data-instgrm-captioned><a href="https://www.instagram.com/p/CiPv7MajRgA/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">A post shared by HYPE SG (@hypesg)</a></blockquote>
+<a href="https://www.instagram.com/p/CiPv7MajRgA/" target="_blank" rel="noopener noreferrer" class="direct">View on Instagram · @hypesg</a>
+</article>
+<article class="story"><h3>June · Youthopia SG</h3>
+<p>My first ever media interview!</p>
+<iframe loading="lazy" class="fb" src="https://www.facebook.com/plugins/video.php?height=314&amp;href=https%3A%2F%2Fwww.facebook.com%2Fyouthopiasg%2Fvideos%2F320498090293030%2F&amp;show_text=true&amp;width=560&amp;t=0" title="June · Youthopia SG" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a href="https://www.facebook.com/youthopiasg/videos/320498090293030/" target="_blank" rel="noopener noreferrer" class="direct">Watch on Facebook</a>
+</article>
+</details>
+</div>
+</section>
+</main>
+<footer>
+<a href="https://www.instagram.com/fuzzynchic_rachel/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.1"/></svg>@fuzzynchic_rachel</a>
+<span hidden id="counter">Site visits <strong id="visits"></strong></span>
+<a href="#top">Back to top<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+<script>
+  // Match resource titles and parent category names. Restore the reader's open folders after clearing.
+  const search = document.querySelector('#query');
+  const directory = document.querySelector('.directory');
+  const folders = [...directory.querySelectorAll('details')];
+  const entries = [...directory.querySelectorAll('li, .diy')];
+  const normalise = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const titles = entries.map(entry => {
+    let text = entry.textContent;
+    for (let group = entry.closest('details'); group; group = group.parentElement.closest('details')) {
+      text += ' ' + group.querySelector('summary').textContent;
+    }
+    if (entry.matches('.diy')) text += ' diy tamapoke pocket tank pocketank tamanest tamacube emulator';
+    return normalise(text);
+  });
+  let previous;
+  function filterLibrary() {
+    const query = normalise(search.value.trim());
+    if (query && !previous) previous = folders.map(el => el.open);
+    let hits = 0;
+    const words = query.split(/\s+/);
+    entries.forEach((entry,i) => {
+      entry.hidden = !words.every(word => titles[i].includes(word));
+      if (!entry.hidden) hits++;
+    });
+    folders.forEach((el,i) => {
+      el.hidden = !!query && !el.querySelector('li:not([hidden])');
+      if (query) el.open = !el.hidden;
+      else if (previous) el.open = previous[i];
+    });
+    document.querySelector('.series').hidden = !!query;
+    document.querySelector('#empty').hidden = hits !== 0;
+    if (!query) previous = null;
+  }
+  search.parentElement.hidden = false;
+  search.addEventListener('input', filterLibrary);
+  window.addEventListener('pageshow', filterLibrary);
+  // Import social widgets once, only when somebody opens the relevant year.
+  const loaded = new Set();
+  function loadEmbed(src) {
+    if (loaded.has(src)) return;
+    loaded.add(src);
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.onerror = () => loaded.delete(src);
+    document.body.append(script);
+  }
+  document.querySelectorAll('.archive details').forEach(year => {
+    year.addEventListener('toggle', () => {
+      if (!year.open) return;
+      if (year.querySelector('.tumblr-post')) loadEmbed('https://assets.tumblr.com/post.js');
+      if (year.querySelector('blockquote.instagram-media')) {
+        if (window.instgrm) window.instgrm.Embeds.process();
+        else loadEmbed('https://www.instagram.com/embed.js');
+      }
+    });
+  });
+</script>
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
@@ -70,540 +637,9 @@ const { data, error } = await supabase
 if (error) {
   console.error(error);
 } else {
-  document.getElementById("visits").innerText = data.count;
+  document.getElementById("visits").textContent = Number(data.count).toLocaleString("en-US");
+  document.getElementById("counter").hidden = false;
 }
 </script>
-<!-- TRAFFIC TRACKER END -->
-      
-  <i>I want to share my love for Tamagotchis with everyone. Welcome to my digital library of Tamagotchi downloads, charts, and guides!</i><p></p>
-  <div style="
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-">
-  <span style="
-    background-color: #FFFFDB;
-    border: 3px solid #7A7A56;
-    padding: 3px 12px;
-    border-radius: 10px;
-    display: inline-block;
-  ">
-    <a href="aboutme.html"
-       style="
-         color: inherit;
-         text-decoration: none;
-       ">
-      <b>About Me</b>
-    </a>
-  </span>
-
-  <span style="
-    background-color: #FFFFDB;
-    border: 3px solid #7A7A56;
-    padding: 3px 12px;
-    border-radius: 10px;
-    display: inline-block;
-  ">
-    <a href="https://www.memoa.app/collection/697b7650aff826bc2fb7fc9f" target="_blank"
-       style="
-         color: inherit;
-         text-decoration: none;
-       ">
-      <b>My Tama Collection</b>
-    </a>
-  </span>
-  <span style="
-    background-color: #FFFFDB;
-    border: 3px solid #7A7A56;
-    padding: 3px 12px;
-    border-radius: 10px;
-    display: inline-block;
-  ">
-    <a href="https://ko-fi.com/fuzzynchic" target="_blank"
-       style="
-         color: inherit;
-         text-decoration: none;
-       ">
-      <b>Buy me a coffee</b>
-    </a>
-  </span>
-  
-    <span style="
-    background-color: #FFFFDB;
-    border: 3px solid #7A7A56;
-    padding: 3px 12px;
-    border-radius: 10px;
-    display: inline-block;
-  ">
-    <a href="https://www.instagram.com/fuzzynchic_rachel/" target="_blank"
-       style="
-         color: inherit;
-         text-decoration: none;
-       ">
-      <b>IG: @fuzzynchic_rachel</b>
-    </a>
-  </span>
-  
-</div>
-</div>
-
-<div style="display: flex; justify-content: center;">
-  <div>
-    <p style="text-align: center;"></p>
-  </div>
-</div>
-
-    <br>
-<div style="text-align: center;">
-  Looking for Tama merch? Fuzzy N Chic no longer sells them, but you can find them at <a href="https://www.doodle-pixel.com" target="_blank">Doodle Pixel</a>. <p>You can read more about my story <a href="announcement.html">here</a>.</p>
-  </div>
-<div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-
-  <div class="content-box" style="text-align: center; flex: 1; min-width: 300px;">
-    <b>JPfans is your Japan shopping proxy for Tamagotchis, toys, & figures! </b>
-    <a href="https://jpfans.com/register?ref=800417581" target="_blank">
-        Use my link</a> to get $86 coupons + 50% off Mercari.
-
-    <p>
-      <img src="images/jpfans.jpeg" alt="JPfans" style="max-width:400; height:auto;">
-    </p>
-  </div>
-
-  <div class="content-box" style="text-align: center; flex: 1; min-width: 300px;">
-    Check out this 
-    <a href="https://geekshare.com/products/geekshare-tamagotchi-paradise-angel-whisper-storage-pouch?aff=1404" target="_blank">
-      <b>Tamagotchi Paradise case by GeekShare</b></a>!
-
-    <p>
-      <img src="images/GeekShare.webp" alt="GeekShare" style="max-width:400; height:auto;">
-    </p>
-
-    They also sell various other gaming accessories such as desk mats, Nintendo Switch carrier bags, game controllers, and much more. Use my code <b>FUZZYNCHIC</b> for 10% off sitewide.
-    
-  </div>
-<div class="content-box" style="text-align: center; flex: 1; min-width: 300px;">
-    <b>I'm launching one final release</b> as a parting gift to the Tama community! Check it out on 
-    <a href="https://ko-fi.com/s/dc8e2b3f62" target="_blank">my Ko-Fi</a>.
-
-    <p>
-      <img src="images/Product.jpg" alt="Corrupted Tamagotchi Series" style="max-width:400; height:auto;">
-    </p>
-  </div>
-</div>
-    
- 
-    
-<br>
-<hr style="border: none; height: 2px; background-color: #B899B8;">
-  
-<div style="text-align: center;">
-    
-        <span style="
-    background-color: #E3CCE0;
-    border: 0px solid #7A7A56;
-    padding: 0px 50px;
-    border-radius: 5px;
-    display: inline-block;
-  ">
-
- <span style="font-size: 2.5em;"><b>Resources & Guides</b></span> 
-  </span>
-  
-<style>
-  details {
-    margin: 8px 0;
-  }
-
-  /* indent each nested level */
-  details details {
-    margin-left: 24px;
-  }
-
-  summary {
-    cursor: pointer;
-    font-weight: 600;
-  }
-
-  p {
-    margin: 6px 0 6px 24px;
-  }
-</style>
-<p><summary><span style="font-size: 1.2em;color:#805F82;"><b><a href="DIY.html">Build Your Own Tamagotchi & Pokémon Virtual Pets</a></b></span></summary>
-<details></p>
-  <summary><span style="font-size: 1.2em;color:#805F82;"><b>Tamagotchi</b></span></summary>
-
-<p>❤ <a href="https://maragotchi.itch.io/tamaemu"target="_blank">Tamaemu</a> by Maragotchi is an emulator that allows you to play popular color Tamagotchi models in your browser.</p>
-<p>❤ <a href="https://tamagotchicenter.com/"target="_blank">Tamagotchi Center</a> for various mods on Connection, Meets, Pix, Paradise.</p>
-<p>❤ Not sure which Color Screen Tamagotchi to get? Check out <a href="https://disposablepie.notion.site/disposablepie/c2358f7839f141d7ab1cb8dea1fade7f?v=148399e5212549d69c4de8cf259cc605"target="_blank">Tamagotchi Color Comparison Site</a> by u/disposablepie.</p>
-<p>❤ <a href="https://www.icloud.com/iclouddrive/034FPJAHiwtsUpxW8RZPoZGLQ#Faceplates_by_Heidi"target="_blank">PNG transparent faceplate templates</a> that you can use to design your own faceplates for various Tamagotchi and Sumikko models. Credits to <a href="https://www.instagram.com/aprincessofmars/"target="_blank">@aprincessofmars</a></p>
-<p>❤ <a href="https://youtu.be/xdTEvFVg_Ws?si=XWfZOsSCIudh5sMX"target="_blank">Video tutorial on how to print faceplates yourself</a></p>
-
-
-              <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-  <details>
-    <summary>Resources, Downloads, Guides, &amp; Translations for various Tamagotchi Models</summary>
-      <p>❤ <a href="tamaparadise.html">Tamagotchi Paradise & My Lab Tamagotchi</a> ❤</p>
-      <p>❤ <a href="tamauni.html">Tamagotchi Uni</a> ❤</p>
-      <p>❤ <a href="tamasmart.html">Tamagotchi Smart</a> ❤</p>
-      <p>❤ <a href="tamapix.html">Tamagotchi Pix</a> ❤</p>
-      <p>❤ <a href="tamameets.html">Tamagotchi Meets / On / 썸 (Some)</a> ❤</p>
-      <p>❤ <a href="tamamix.html">Tamagotchi M!x</a>❤</p>
-      <p>❤ <a href="tama4u.html">Tamagotchi 4U & 4U+</a> ❤</p>
-      <p>❤ <a href="tamafriends.html">Tamagotchi Friends</a> ❤</p>
-      <p>❤ <a href="tamaps.html">Tamagotchi P's & Pocket Designer</a> ❤</p>
-      <p>❤ <a href="tamaid.html">Tamagotchi iD & iD L</a> ❤</p>
-      <p>❤ <a href="tamapluscolor.html">Tamagotchi Plus Color</a> ❤</p>
-      <p>❤ <a href="tamaconnection.html">Tamagotchi Connection Series (v1-v6 & Tama-Go)</a> ❤</p>
-   
-   </details>
-   </div>
-                 <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-     <details>
-    <summary>Other Tama Guides</summary>
-      <p>❤ <b><a href="https://www.icloud.com/iclouddrive/026B5C5AgjYmVcUPcjsFfbQbQ#backlight_mod_tutorial"target="_blank">Tamagotchi Backlight Mod Tutorial</a></b> ❤</b><br><span style="font-size: 0.8em;"><i>Learn how to add backlight to your Vintage and Connection Tamagotchis! <br><a href="https://www.icloud.com/iclouddrive/06f30RXHybPu_zH_prTArpQdw#attiny"target="_blank">This is the attiny file</a></i></span></p>
-      <p>❤ <b><a href="https://www.icloud.com/iclouddrive/057idD4EkQWf3DHDB5KM7yQSQ#Gudetama_Deaths"target="_blank">Gudetama x Tamagotchi Deaths Guide</a></b>  ❤ <br><span style="font-size: 0.8em;"><i>Created by Rachel for Fuzzy N Chic</i></span></p>
-      <p>❤ <b><a href="tamaeevee.html">Eevee x Tamagotchi Guides</a> </b>❤</p>
-      <p>❤ <b><a href="https://www.tamatalk.com/threads/santaclautchi-guide.201117/#post-3386787"target="_blank">Santagotchi</b></a> ❤</p>
-      <p>❤ <b><a href="https://www.tapatalk.com/groups/tamazone/tamagotchi-restaurant-guide-t24316.html"target="_blank">Tamagotchi Restaurant</a></b>  ❤ <br><span style="font-size: 0.8em;"><i>Guide by Ra on TamaZone</i></span></p>
-      <p>❤ <b><a href="http://neomametchi-logs.freeforums.net/board/20/tamagotchi-version-guides"target="_blank">More Tamagotchi Guides on Neomametchi</a> </b>❤</p>
-      <p>❤ <b><a href="https://tamatown.com/"target="_blank">TamaTown</a></b>  ❤ <br><span style="font-size: 0.8em;"><i>Has loads of guides and FAQ's</i></span></p>
-  </details>
-    </div>
-</details>
-
-<details>
-  <summary><span style="font-size: 1.2em;color:#805F82;"><b>Sumikko Gurashi Digital Toy Series</b></span></summary>
-
-                    <p>Collection of Downloads and Guides of the Sumikko Gurashi Digital Toy Series by Takara Tomy</p>
-  <p><img src="images/Sumikko_Series.webp" alt="Sumikko Gurashi Pets" style="max-width:100%; height:auto;"></p>
-  <p>❤ <a href="https://www.icloud.com/iclouddrive/076AVAZFcF2c-gEjOx2wILs6g#All_SumikkoTemplates_580Res"target="_blank">All Sumikko devices printable faceplate templates in 1 page</a></p>
-
-
-              <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-  <details>
-    <summary>Sumikko Gacha</summary>
-    <p><img src="images/Sumikko_Gacha.webp" alt="Sumikko Gacha" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/02elDagDbH79lBmx3t1kUJBGw#Sumikko_Gacha_English_Guide"target="_blank">English Translation Guide</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://youtu.be/qP_r07M4isw?si=rufqGytXG51dIWsS"target="_blank">Video Gameplay Tutorial</a></p>
-  </details>
-  </div>
-  
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-    <details>
-    <summary>Sumikko Smartphone</summary>
-    <p><img src="images/Sumikko_Sumaho.webp" alt="Sumikko Sumaho" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/006OA77qi53XRwht_VMBgk-Fg#Sumikko_Smartphone"target="_blank">English Translation Guide</a> - Translated by Rachel for Fuzzy N Chic</p>
-  </details>
-  </div>
-  
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-    <summary>Sumikko Friend</summary>
-    <p><img src="images/Sumikko_Friend.webp" alt="Sumikko Friend" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/032xt1PPB6gAsiRB2Kk8phGdg#Sumikko_Friend_Manual_EN"target="_blank">English Translation Guide</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://www.icloud.com/iclouddrive/0e26I1YR2t-43kx8VFz4y89YQ#sumikkofriend_manual_jp"target="_blank">Original Japanese Guide</a></p>
-    <p><a href="https://youtu.be/hSPo9L9a4eA"target="_blank">How-To-Play Video Tutorial</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/009pLOcMt5LQjcWEF8jn56-Dg#Sumikko_Friend_Passwords"target="_blank">Password Codes</a></p>
-  </details>
-  </div>
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-    <summary>Sumikko Water</summary>
-    <p><img src="images/Sumikko_Water.webp" alt="Sumikko Water" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/084VXeMX3HgbQUmhvwDv9lI3Q#Sumikko_Water_Guide_English"target="_blank">English Translation Guide with Password Codes</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://www.icloud.com/iclouddrive/0bcvdJllgvpDk6CGGJDZWXL8A#sumikkowater_manual"target="_blank">Original Japanese Guide</a></p>
-    <p><a href="https://youtu.be/OEr9LMDLpK0?si=KRrhUW6cB0lTeZKe"target="_blank">How-To-Play Video Tutorial</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/0b1I8VGgQGFhilrsWHfanI8kA#NewTemplate_SumikkoWater"target="_blank">Faceplate Template</a></p>
-  </details>
-  </div>
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-
-    <summary>Sumikko Mikke</summary>
-    <p><img src="images/Sumikko_Mikke.webp" alt="Sumikko Mikke" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/06eI4afRvR5nn19JSzDzWdFNA#Sumikko_Mikke_English_Guide"target="_blank">English Translation Guide with Password Codes</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://youtu.be/bDZAUPIBuK4"target="_blank">Unboxing & Review Video</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/03fT-vIcCJmGH0ZnU8Xck56OA#Sumikko_Mikke_Template"target="_blank">Faceplate Template</a></p>
-  </details>
-   </div>
-     <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-    <summary>Sumikko Catch</summary>
-    <p><img src="images/Sumikko_Catch.webp" alt="Sumikko Catch" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/0b48w4w9mt_J52nEl977CnJ0w#Sumikko_Catch_English_Guide"target="_blank">English Translation Guide with Password Codes</a> - Translated by Rachel for Fuzzy N Chic and image editing by Kamila <a href="https://www.instagram.com/koishigotchi/"target="_blank">IG: @koishigotchi</a></p>
-    <p><a href="https://youtu.be/Td0-YUgX-Xs"target="_blank">Unboxing & Review Video</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/0bfvg_aOl9Iyqmf8kH8WlRXWA#individual_faceplates"target="_blank">Printable Faceplates</a> created by <a href="https://www.instagram.com/aprincessofmars/"target="_blank">@aprincessofmars</a></p>
-  </details>
-     </div>
-     
-   <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-    <details>
-    <summary>Sumikko Sagashi</summary>
-    <p><img src="images/Sumikko_Sagashi.webp" alt="Sumikko Sagashi" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/025gOITxgCWXTseEnJORof-RQ#Sumikko_Sagashi_Guide"target="_blank">English Translation Guide</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://www.icloud.com/iclouddrive/061XkUHnIsMryLg314jY55GSQ#Faceplates"target="_blank">Printable Faceplates</a></p>
-    
-    </details>
-   </div>
-   
-      <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-    <summary>Sumikko Atsume</summary>
-    <p><img src="images/Sumikko_Atsume.webp" alt="Sumikko Atsume" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/07112boF9zzTmYOWFpU-O2CSw#Sumikko_Atsume_Guide_v3"target="_blank">English Translation Guide</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://www.icloud.com/iclouddrive/0f8Zl1V2NZlj2RY3fkIGbF1Ug#Faceplates"target="_blank">Printable Faceplates</a></p>
-  </details>
-   </div>
-</details>
-<details>
-  <summary><span style="font-size: 1.2em;color:#805F82;"><b>Other Odd Pets</b></span></summary>
-
-              <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-  <details>
-    <summary>Punitapi Chan</summary>
-    <p><img src="images/punitapichan.webp" alt="Punitapi Chan" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/073Bko0eQyRbBmnunZnfU3OFw#punitapi_chan_manual_v2"target="_blank">Gameplay Guide</a> - Created for Fuzzy N Chic. Translated by Rachel and and image editing by <a href="https://www.instagram.com/koishigotchi/"target=_blank">@koishigotchi</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/026FMEW1e9G4qjr90h9h8IQCQ#Punitapi_Chan_Progress_Guide"target="_blank">Progress Guide</a> - created by Rachel for Fuzzy N Chic</p>
-      <p><a href="https://www.icloud.com/iclouddrive/085x2-EbHpfuLPjJQCBK7WYRQ#Secret_Codes"target="_blank">Secret Codes</a> - Credits to <a href="https://twitter.com/gmman_bzflag?lang=en">Slinky Ramune</a></p>
-  </details>
-  </div>
-  
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-    <details>
-    <summary>Pocket Room Sanrio Characters</summary>
-    <p><img src="images/pocketsanrio.jpg" alt="Pocket Room Sanrio Characters" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/09dIZnB6kjt8NX6BwAHZy6M-w#Sanrio_Pocket_Room_Guide"target="_blank">Full Gameplay User Manual</a> - Translated from the official Japanese guide</p>
-      <p><a href="https://youtu.be/XCPlncGnftE"target="_blank">Video Gameplay Tutorial</a></p>
-  </details>
-  </div>
-  
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-    <summary>Tamagezi</summary>
-    <p><img src="images/tamagezi.webp" alt="Tamagezi" width="150"></p>
-    <p><a href="https://www.icloud.com/iclouddrive/049IFPuRabwl6D50F5juOGuRw#Tamagezi_English_Manual"target="_blank">Official Manual in English</a> - Translated by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://tamatown.com/guides/tamagezi/"target="_blank">Other guides</a> from TamaTown</p>
-
-  </details>
-  </div>
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-    <summary>Human Player & Mirai Scope</summary>
-    <p><img src="images/humanplayer.webp" alt="Human Player" width="150"></p>
-    <p><i>All items here are created by Rachel for Fuzzy N Chic</i></p>
-    <p><a href="humanplayer_review.html">Blog Review about Human Player</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/08cbQ06i7J3N-h1DBx5ca_Brg#Human_Player_Guide"target="_blank">Human Player English Translation Guide</a></p>
-    <p><a href="humanplayer_status.html">Status/Activity Translations</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/053txSDuc3uC8O_Kf8_Jivu7g#Mirai_Scope_English_Translation_Guide_v3"target="_blank">Mirai Scope English Translation Guide</a></p>
-  </details>
-  </div>
-                <div style="
-  background-color: #ffe0ea;
-  border: 2px dotted #8c5b6a;
-  padding: 3px 12px;
-  border-radius: 10px;
-  width: fit-content;
-  margin: 0 auto 5px auto;
-">
-      <details>
-
-    <summary>Miscellaneous</summary>
-    <p><a href="https://www.icloud.com/iclouddrive/017wYPCI5QziFyIhE0sJQGOUw#Otoizm_2006_Konami_Instruction_Manual_English_(1)"target="_blank">Otoizm 2006 Konami - English Instruction Manual</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/0d5pGE4OAeHCSBnVBctGTjdzQ"target="_blank">Jinsei Candy 120% English Translation Guide</a> - Created by Rachel for Fuzzy N Chic</p>
-    <p><a href="https://www.icloud.com/iclouddrive/040cZlH7N7q_pVxbrAIgb-P4w#Motchimaruzu_Characters_Personalities"target="_blank">Motchimaruzu Character Growth Chart / Personality Chart</a> - Created by <a href="https://www.instagram.com/sammytchi_827/"target="_blank">@sammytchi_827</a></p>
-    <p><a href="https://www.icloud.com/iclouddrive/0c1COIkjwdau0Xk74L2OwBlRg#Motchimaruzu_Hamster_Pet_Recipe_Guide"target="_blank">Motchimaruzu Recipe Guide</a> - Credits to NewEngland Toys</p>
-    <p><a href="https://www.mintmaker.net/products/ch341a-reader/dimcardtool-tutorial"target="_blank">DIMcard tool Guide</a> - Guide on how to reprogram Digimon DIMcards and Tamagotchi SmaCards</p>
-    <p><a href="https://www.icloud.com/iclouddrive/0d1vn1uN0ZqdZdI6yPMmOUTRw#My_Life_Scanned_Guide_Book"target="_blank">My Life Guide book</a></p>
-
-    <p><a href="https://www.icloud.com/iclouddrive/057hlE3rxIW6sWo4m5N3ByghQ#20th_Anniversary_Digimon_Manual_English"target="_blank">Digimon Ver. 20th Anniversay (English Translated Manual)</a> - Credits to Sinobali</p>
-    <p><a href="https://www.icloud.com/iclouddrive/052VUbim_2Qh9FSvLjoCApxjw#DigiMan_Translation_Guide"target="_blank">Digiman English Translation Guide</a> - Created by Fuzzy N Chic</p>
-    <p><a href="https://docs.google.com/document/d/1uwBVJps1bM79eCDE4fGD9CQ8_6UumURZ/edit?fbclid=IwAR0DZLpHX6faDMhXgAI5CcUFMdsu_LrtXH6JI-zBKTJsZzCN820d81jhf6s"target="_blank">PuniRunes Guide</a> - <a href="https://www.reddit.com/user/catzfuhdays/"target="_blank">Credits to u/catzfuhdays</a></p>
-    <p><a href="https://web.archive.org/web/20081226194739/http://www.peppersoup.net/tamasquare/keroppi.php"target="_blank">Keroppi vpet guide</a></p>
-
-  </details>
-   </div>
-  
-  
-</details>
-</div>
-
-<br>
-<hr style="border: none; height: 2px; background-color: #B899B8;">
-  
-<div style="text-align: center;">
-    
-        <span style="
-    background-color: #E3CCE0;
-    border: 0px solid #7A7A56;
-    padding: 0px 50px;
-    border-radius: 5px;
-    display: inline-block;
-  ">
-
- <span style="font-size: 2.5em;"><b>Media</b></span> 
-  </span>
-  <p>
-  <div style="text-align: center;"class="content-box">
-<p>June 2022: I was interviewed by Youthopia SG, my very first media exposure!</p>
-<iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Fyouthopiasg%2Fvideos%2F320498090293030%2F&show_text=true&width=560&t=0" width="560" height="429" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
-    
-  <br><br><p>September 2022: I was interviewed by Hype Singapore, a school magazine run by Nanyang Polytechnic mass comm students. It was cool to be able to share my childhood with the kids today!</p>
-      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/CiPv7MajRgA/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px auto; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/CiPv7MajRgA/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/CiPv7MajRgA/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by HYPE SG (@hypesg)</a></p></div></blockquote>
-<script async src="//www.instagram.com/embed.js"></script>
-
-  <br><br><p>April 2023: Interviewed by MOSG!</p>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/z8nQLnolArU?si=ltEfOXznOVRWEj7p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br><br><p>May 2023: My very first experience being aired on NATIONAL TV!! I was super excited about this one. Thank you MediaCorp!</p>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/JhXZ-U7bFM0?si=uYam0-mMGHfafciX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <br><br><p>September 2023: The hosts from iCollectOKDK were so friendly; they made the session feel very cozy! I love their video presentation style and I thought they approached the interview from an interesting angle.</p>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/gj1YCSlezVM?si=s52XqI4AjDfNdghE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<br><br><p>June 2024: You know you have hit a milestone when one of the most popular Tamagotchi blog, Tama-Palace, features you!</p>
-  <div class="tumblr-post" data-href="https://embed.tumblr.com/embed/post/ryf2HPTWtDjL1HoH3RJ3MQ/739865533365780480" data-did="9ea671fd107ad086d69fdcceb1f69c70a838ef6f"><a href="https://tamapalace.tumblr.com/post/739865533365780480/fuzzy-n-chic-rachel-shows-off-tamagotchi">https://tamapalace.tumblr.com/post/739865533365780480/fuzzy-n-chic-rachel-shows-off-tamagotchi</a></div>  <script async src="https://assets.tumblr.com/post.js"></script>
-<br><br><p>Then, in July 2024, the MOST WONDERFUL THING happened. I loaned my collection to be displayed at the National Museum of Singapore!</p>
-
-<div style="text-align:center"class="instagram-media">
-  <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DAGRMoeq6CI/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DAGRMoeq6CI/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DAGRMoeq6CI/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by National Museum of Singapore (@natmuseum_sg)</a></p></div></blockquote>
-<script async src="//www.instagram.com/embed.js"></script>
-</div>
-  
-  <div style="text-align:center"class="instagram-media">
-  <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DCwiHEihY-4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DCwiHEihY-4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DCwiHEihY-4/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Rachel | Owner of &gt;200 virtual pets (@fuzzynchic_rachel)</a></p></div></blockquote>
-  </div>
-<script async src="//www.instagram.com/embed.js"></script>
-  <br><br><p>At around the same time, I was also featured in a <b><a href="https://www.straitstimes.com/life/arts/tamagotchi-collector-rachel-liew-finds-comfort-in-virtual-pets" target="_blank">news article on The Straits Times</a></b>, and of course they took the opportunity to mention my collection at the museum ;) </p>
-<p><img src="images/newspaper.jpeg" alt="newspaper" width="450"></p>
-  <br><br><p>October 2024: I had an interview with ABC Asia, and <a href="https://www.abc.net.au/asia/tamagotchis-from-90s-craze-to-lifelong-obsession/104463892" target="_blank">here's the news article</a>.</p>
-  <div style="text-align:center"class="instagram-media">
-  <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DBF1l0HKsF3/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DBF1l0HKsF3/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DBF1l0HKsF3/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by ABC Asia (@abcasia)</a></p></div></blockquote>
-  </div>
-<script async src="//www.instagram.com/embed.js"></script>
-  <br><br><p>December 2024: <a href="https://www.zaobao.com.sg/lifestyle/gen/story20241121-5365772" target="_blank">Featured on Lianhe Zaobao</a>, a local Singaporean Chinese newspaper. </p>
-  <p><img src="images/lianhe.png" alt="lianhe zaobao" width="450"></p>
-  <br><br><p>December 2024: In the same month, I was also featured on <a href="https://www.channelnewsasia.com/today/in-pixels/tamagotchi-cassette-player-gen-z-millennials-retro-gadgets-photo-essay-pictures-4826346?cid=internal_sharetool_web_14052026_cna="_blank">Channel News Asia</a>!</p>
-  <div style="text-align:center"class="instagram-media">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DEMLKBvpk2_/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DEMLKBvpk2_/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DEMLKBvpk2_/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by CNA (@channelnewsasia)</a></p></div></blockquote>
-      </div>
-<script async src="//www.instagram.com/embed.js"></script>
- <br><br><p>Feb 2025: Uchify visited me and were awed by my collection</p>
-   <div style="text-align:center"class="instagram-media">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGnMSU3yfOm/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DGnMSU3yfOm/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DGnMSU3yfOm/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Uchify (@uchify.sg)</a></p></div></blockquote>
-        </div>
-<script async src="//www.instagram.com/embed.js"></script>
-
-  <br><br><p>June 2025: Money Smart talked to me to find out of Tamagotchis are worth anything as investments, along with an <a href="https://sg.news.yahoo.com/meet-collector-180-tamagotchis-one-084343800.html?" target="_blank">article on Yahoo News</a></p>
- <div style="text-align:center"class="instagram-media">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DKbzdxOSJto/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DKbzdxOSJto/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display: inline; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DKbzdxOSJto/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by MoneySmart.SG (@moneysmartsg)</a></p></div></blockquote>
-      </div>
-<script async src="//www.instagram.com/embed.js"></script>
-   <br><br><p>September 2025: MediaCorp interviewed me again, this time for Channel 8</p>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/ZA-u2gaEjvk?si=9NI8RWz8J5QkJLqY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<br><br><p>March 2026:Her World magazine <a href="https://www.herworld.com/pov/retro-video-games-are-back-and-millennials-are-leading-its-revival"target="_blank">published an article</a> featuring me in their March 2026's issue</p>
-<p><img src="images/herworld.jpg" alt="HerWorld" width="450"></p>
- <br><p>April 2026: I guess it must have been a slow news day, because The Straits Times suddenly talked about Tamagotchi again and this time put me in a tiny corner lol</p>
-<p><img src="images/straitstimes.jpeg" alt="Straits Times" width="450"></p>
-    <br><p>November 2026: I was featured on <a href="https://www.nytimes.com/2026/11/21/arts/tamagotchis-comeback.html" target="_blank">New York Times</a>! (use a paywall blocker to read the article for free)</p>
-<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DgGrNVem9Zv/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DgGrNVem9Zv/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DgGrNVem9Zv/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Sarah Bahr (@smbahr14)</a></p></div></blockquote>
-<script async src="//www.instagram.com/embed.js"></script>
-  </div>
 </body>
 </html>
