@@ -152,13 +152,16 @@ font-family: Segoe UI, Helvetica, Arial, sans-serif;
         <h2>How to Build Your Own Pokémon Virtual Pet (TamaPoke)</h2>
         <p>Which Pokémon would you pick as your first pet? With TamaPoke, you can feed it, play with it and watch it evolve, all on a little round touchscreen!</p>
 
-        <h3>What you’ll need</h3>
+        <h3>What you’ll need for a handheld Poké Ball with sound</h3>
         <ul>
-          <li><strong>Waveshare ESP32-S3-Touch-AMOLED-1.75</strong> (round screen). Choose the Standard or <strong>-G</strong> version for this build. The <strong>1.75C</strong> is a different board with no microSD slot.</li>
-          <li><strong>A microSD card formatted to FAT32</strong> for the Pokémon graphics (sprites). An 8 or 16 GB card is plenty. Back up any files before formatting, as formatting clears the card.</li>
+          <li><strong>Waveshare ESP32-S3-Touch-AMOLED-1.75</strong> (round screen). Pick the Standard or <strong>-G</strong> version. The <strong>1.75C</strong> has no microSD slot and the <strong>-B</strong> comes in a case that won’t fit inside this Poké Ball.</li>
+          <li><strong>An 8 Ω, 2 W speaker</strong> for sound. <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm" target="_blank" rel="noopener noreferrer">Waveshare</a> includes one with the Standard and -G boards, so check your kit before buying another.</li>
+          <li><strong>A <a href="https://makerworld.com/en/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi" target="_blank" rel="noopener noreferrer">3D-printed Poké Ball case</a></strong>. For this shell, you’ll also need three M2 × 4 mm screws and four 6 × 2 mm disc magnets.</li>
+          <li><strong>A protected 3.7 V LiPo battery</strong> with a <strong>2-pin MX1.25 plug</strong> (1.25 mm pitch). The Poké Ball designer used a <strong>1,100 mAh</strong> battery (model <strong>102540</strong>). Other capacities can work too. Check the battery dimensions against your case before ordering.</li>
+          <li><strong>A microSD card formatted to FAT32</strong> for the Pokémon graphics (sprites). An 8 or 16 GB card is plenty. For Mu-Muu, have a microSD card reader handy.</li>
           <li><strong>A USB-C data cable</strong> and a computer with Chrome or Edge. A charging-only cable won’t work.</li>
         </ul>
-        <p><strong>Optional extras</strong> include a compatible speaker for sound, a matching battery for portable play and a <a href="https://makerworld.com/en/models/2937822-tamapoke-a-pokemon-pokeball-tamagotchi" target="_blank" rel="noopener noreferrer">3D-printed Poké Ball case</a>. Check that the battery fits your case and that its connector and polarity match the board. The <strong>-B</strong> version comes in its own case, which won’t fit inside this Poké Ball.</p>
+        <p class="tip"><strong>Check before plugging in!</strong> The battery and speaker use the <a href="https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.75" target="_blank" rel="noopener noreferrer">same type of connector</a>. Use <strong>BAT</strong> for the battery and <strong>SPK</strong> for the speaker. Even if the plug fits, check that the battery’s polarity (+ and −) matches the board before connecting it.</p>
 
         <h3>Which version should I install?</h3>
         <p>Pick just one. The forks are community versions of TamaPoke. You don’t need to install the original first. Click a version name for the installer or the creator’s name for the source code.</p>
@@ -167,16 +170,27 @@ font-family: Segoe UI, Helvetica, Arial, sans-serif;
           <li><strong><a href="https://botero50.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke Fun Pack</a></strong> by <a href="https://github.com/botero50/TamaPoke" target="_blank" rel="noopener noreferrer">botero50</a>. Try this if you love mini-games, dressing up your Pokémon and decorating its room.</li>
           <li><strong><a href="https://shadowenemyx.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke Gen 1–3</a></strong> by <a href="https://github.com/ShadowEnemyx/TamaPoke" target="_blank" rel="noopener noreferrer">ShadowEnemyx</a>. Raise any of the 386 Pokémon from Kanto, Johto and Hoenn.</li>
           <li><strong><a href="https://eperdeme.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke (nine regions)</a></strong> by <a href="https://github.com/eperdeme/TamaPoke" target="_blank" rel="noopener noreferrer">eperdeme</a>. Choose which regions to download, catch wild Pokémon and challenge gym leaders.</li>
+          <li><strong><a href="https://nzlov.github.io/TamaPoke/" target="_blank" rel="noopener noreferrer">TamaPoke (four regions)</a></strong> by <a href="https://github.com/nzlov/TamaPoke" target="_blank" rel="noopener noreferrer">nzlov</a>. Raise up to six Pokémon at once, pair them up at the Breeding Centre and complete daily tasks.</li>
+          <li><strong><a href="https://mu-muu.github.io/TamaPoke/web/" target="_blank" rel="noopener noreferrer">TamaPoke with Chess</a></strong> by <a href="https://github.com/Mu-Muu/TamaPoke" target="_blank" rel="noopener noreferrer">Mu-Muu</a>. Watch your Pokémon make friends in the yard and collect travel stamps as you unlock nine regions. You can earn points on Chess.com, but you don’t need to play chess to raise your pet.</li>
         </ul>
-        <p>Already have a pet? Back up your save if your installer offers it. Saves may not transfer between forks, and your microSD card alone won’t back up your pet.</p>
+        <p>Already have a pet? Back up your save and any files on your microSD card before switching forks. Saves may not transfer between versions. The <strong>Format microSD as FAT32</strong> button in nzlov’s installer erases everything on the card.</p>
 
         <h3>How to install TamaPoke</h3>
         <ol class="steps">
+          <li>Open your chosen installer in Chrome or Edge. <strong>Setting up Mu-Muu for the first time?</strong> Click <strong>Download the SD files</strong>, unzip the file and copy the <strong>mons</strong> folder to the top level of your microSD card.</li>
           <li>With the board switched off, insert your microSD card. Connect the board to your computer with the USB-C cable.</li>
-          <li>Open the installer you picked above in Chrome or Edge. Select the round 1.75 model if asked. Click the install button, choose the board’s USB port and wait for the installation to finish.</li>
-          <li><strong>Load the sprites too!</strong> Close the installation pop-up and stay on the same page. For the original version, click <strong>Connect board</strong> and then <strong>Load sprites</strong>. For a fork, follow its instructions to copy the graphics or region packs to the card.</li>
+          <li>Select the round 1.75 model if asked. Click the install button, choose the board’s USB port and wait for the installation to finish.</li>
+          <li><strong>Load the Pokémon graphics.</strong> Once the installation pop-up closes, stay on the installer page.
+            <ul>
+              <li><strong>Original TamaPoke</strong> — Click <strong>Connect board</strong> and then <strong>Load sprites</strong>.</li>
+              <li><strong>nzlov</strong> — Select your language, regions and required data packs. Click <strong>Connect board</strong> and then <strong>Deploy selected packs</strong>.</li>
+              <li><strong>Mu-Muu</strong> — If you copied the <strong>mons</strong> folder in step 1, you’re all set!</li>
+              <li><strong>Other forks</strong> — Follow the installer’s instructions to load the sprites or region packs.</li>
+            </ul>
+          </li>
           <li>Leave the cable and card in place until the transfer finishes. Restart the board and follow the prompts to meet your first Pokémon!</li>
         </ol>
+        <p>Once you’ve tested the game, switch off the board and unplug the USB cable before fitting the speaker and battery into the shell.</p>
         <p><strong>No USB port showing up?</strong> With the board plugged in, hold <strong>BOOT</strong>, tap <strong>RESET</strong>, then release <strong>BOOT</strong>. Try the install button again.</p>
         <p><strong>Video tutorial coming soon</strong></p>
       </section>
